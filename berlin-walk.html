@@ -779,7 +779,7 @@ body.playing #player{display:block}
   <h2 class="sec">Точки маршрута</h2>
   <div id="list"></div>
   <div class="foot">
-    <p>Карта подгружается из интернета (подложка © OpenStreetMap contributors © CARTO). Точки, линия маршрута и все аудио работают и без сети. Линия маршрута приблизительная.</p>
+    <p>Карта подгружается из интернета (подложка © OpenStreetMap contributors). Точки, линия маршрута и все аудио работают и без сети. Линия маршрута приблизительная.</p>
     <p>Часы работы и условия входа взяты из вашего плана и с официальных страниц объектов, перед выходом их стоит проверить.</p>
   </div>
 </main>
@@ -835,8 +835,8 @@ var map=L.map("map",{zoomControl:true,attributionControl:true,tap:true}).setView
 map.attributionControl.setPrefix("");
 map.zoomControl.setPosition("bottomright");
 var PROVIDERS=[
-  {url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",opt:{subdomains:"abcd",maxZoom:19,attribution:"© OpenStreetMap contributors © CARTO"}},
-  {url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",opt:{maxZoom:19,attribution:"© OpenStreetMap contributors"}}
+  {url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",opt:{maxZoom:19,attribution:"© OpenStreetMap contributors"}},
+  {url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",opt:{maxZoom:19,attribution:"Tiles © Esri"}}
 ];
 var provIdx=0, tileLayer=null, loaded=0, errors=0;
 function useProvider(i){
