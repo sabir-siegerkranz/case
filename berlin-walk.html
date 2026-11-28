@@ -673,45 +673,89 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <style>
 :root{
   --bg:#f6f2ea; --card:#fffdf8; --ink:#1d1b18; --muted:#6b655c; --line:#e4ddd0;
-  --accent:#b4412b; --accent-ink:#fff; --teal:#2f5d62; --teal-soft:#e3eeee; --warn:#8a5a00; --warn-bg:#fbf0d6;
-  --map-h:44dvh;
+  --accent:#b4412b; --teal:#2f5d62; --teal-soft:#e3eeee; --warn:#8a5a00; --warn-bg:#fbf0d6;
+  --peek:150px; --sheet-h:84dvh;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#16140f; --card:#1f1c16; --ink:#f1ece2; --muted:#a39b8d; --line:#38332a;
     --accent:#e0644b; --teal:#7fb5ba; --teal-soft:#22302f; --warn:#f0c870; --warn-bg:#33290f;}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
-body.playing{padding-bottom:calc(env(safe-area-inset-bottom) + 135px)}
-header.top{padding:calc(env(safe-area-inset-top) + 14px) 16px 10px}
-header.top h1{margin:0;font:700 24px/1.15 "Iowan Old Style",Georgia,"Times New Roman",serif;letter-spacing:-.01em}
-header.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
-#mapwrap{position:sticky;top:0;z-index:900;height:var(--map-h);border-block:1px solid var(--line);background:#e8e4da;transition:height .25s}
-#mapwrap.big{--map-h:72dvh}
-#map{position:absolute;inset:0}
-.mapbtns{position:absolute;right:10px;top:10px;z-index:1000;display:flex;flex-direction:column;gap:8px}
-.mapbtns button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  font-size:19px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;padding:0}
-.mapbtns button:active{transform:scale(.95)}
-.mapbtns button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-#mapnote{position:absolute;left:10px;right:62px;bottom:10px;z-index:1000;background:var(--warn-bg);color:var(--warn);
-  border-radius:10px;padding:8px 10px;font-size:13px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+#map{position:fixed;left:0;right:0;top:0;bottom:var(--peek);background:#e8e4da}
 .leaflet-container{font:inherit;background:#e8e4da}
+.titlepill{position:fixed;z-index:800;left:10px;top:calc(env(safe-area-inset-top) + 10px);background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:14px;padding:7px 12px;box-shadow:0 2px 10px rgba(0,0,0,.2);pointer-events:none}
+.titlepill b{display:block;font:700 16px/1.1 "Iowan Old Style",Georgia,serif}
+.titlepill span{font-size:11.5px;color:var(--muted)}
+.mapbtns{position:fixed;z-index:800;right:10px;top:calc(env(safe-area-inset-top) + 10px);display:flex;flex-direction:column;gap:8px}
+.mapbtns button{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:21px;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;padding:0}
+.mapbtns button:active{transform:scale(.95)}
+.mapbtns button.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.mapbtns button.dim{background:var(--card);color:#1a73e8}
+#mapnote{position:fixed;z-index:850;left:10px;right:66px;top:calc(env(safe-area-inset-top) + 64px);background:var(--warn-bg);color:var(--warn);
+  border-radius:10px;padding:8px 10px;font-size:13px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+/* маркеры */
 .pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--accent);color:#fff;
-  display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .15s}
 .pin b{transform:rotate(45deg);font:700 15px/1 -apple-system,Segoe UI,Roboto,sans-serif}
 .pin.active{background:#1d1b18;transform:rotate(-45deg) scale(1.18)}
 .pin.fin{background:var(--teal)}
-.pin.st{background:#4a4a4a}
-.sub{width:16px;height:16px;border-radius:50%;background:var(--teal);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.sub{width:18px;height:18px;border-radius:50%;background:var(--teal);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .sub.active{background:#1d1b18}
-.me{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 5px rgba(0,0,0,.4)}
-main{padding:14px 12px 0;max-width:720px;margin:0 auto}
-h2.sec{font:700 13px/1 -apple-system,Segoe UI,Roboto,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:18px 4px 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;scroll-margin-top:calc(var(--map-h) + 10px)}
+.me-wrap{position:relative;width:90px;height:90px}
+.me-wrap .cone{position:absolute;inset:0;clip-path:polygon(50% 50%,14% 0%,86% 0%);display:none;
+  background:radial-gradient(circle at 50% 50%,rgba(26,115,232,.8) 0%,rgba(26,115,232,0) 72%)}
+.me-wrap .dot{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#1a73e8;
+  border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.3),0 1px 6px rgba(0,0,0,.5)}
+/* попапы */
+.leaflet-popup-content-wrapper{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.leaflet-popup-tip{background:var(--card)}
+.leaflet-popup-content{margin:12px 14px;width:min(270px,70vw)!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted);font-size:22px;padding:6px 8px 0 0}
+.pop h4{margin:0 22px 2px 0;font:700 17px/1.2 "Iowan Old Style",Georgia,serif}
+.pop .tm{font-size:12px;color:var(--accent);font-weight:600}
+.pop .sb{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.pop a.btn{margin-top:8px}
+/* шторка */
+#sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet-h);z-index:1000;background:var(--bg);border-radius:20px 20px 0 0;
+  box-shadow:0 -4px 22px rgba(0,0,0,.28);display:flex;flex-direction:column;
+  transform:translateY(calc(var(--sheet-h) - var(--peek)));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#sheet.open{transform:translateY(0)}
+#sheet.drag{transition:none}
+#shHead{flex:none;padding-bottom:env(safe-area-inset-bottom)}
+#grab{height:26px;display:grid;place-items:center;cursor:pointer;touch-action:none}
+#grab span{width:42px;height:5px;border-radius:3px;background:var(--line)}
+#shBody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 40px;-webkit-overflow-scrolling:touch}
+/* плеер */
+#pl{display:none;padding:0 14px 6px}
+body.playing #pl{display:block}
+.pl-top{display:flex;align-items:center;gap:8px}
+.pl-top .play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
+.pl-txt{flex:1;min-width:0}
+.pl-txt .nm{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-txt .sn{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;width:38px;height:38px;border-radius:10px;cursor:pointer;padding:0}
+.ib:active{background:var(--teal-soft)}
+.seek{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek input{flex:1;accent-color:var(--accent);height:22px;margin:0}
+.pl-more{display:none;justify-content:space-between;margin-top:2px}
+#sheet.open .pl-more{display:flex}
+.pl-more button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;cursor:pointer}
+.pl-more button.on{color:var(--accent)}
+/* чипы */
+#chips{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 8px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:6px 12px 6px 6px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px}
+.chip.alt i{background:var(--teal)}
+.chip:active{background:var(--teal-soft)}
+/* карточки списка */
+h2.sec{font:700 12px/1 -apple-system,Segoe UI,Roboto,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:6px 4px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
 .card.flash{animation:flash 1.2s}
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 .head{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
@@ -727,11 +771,12 @@ h2.sec{font:700 13px/1 -apple-system,Segoe UI,Roboto,sans-serif;text-transform:u
 .info li{margin:3px 0}
 .info ul{margin:0;padding-left:18px}
 .chs{margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
+.pop .chs{margin:8px 0 0}
 .ch{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);
-  border-radius:12px;padding:9px 11px;font:inherit;cursor:pointer;position:relative;overflow:hidden}
+  border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer;position:relative;overflow:hidden}
 .ch:active{background:var(--teal-soft)}
-.ch .ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px}
-.ch .t{flex:1;font-size:15px;font-weight:600;line-height:1.25}
+.ch .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px}
+.ch .t{flex:1;font-size:14.5px;font-weight:600;line-height:1.25}
 .ch .d{flex:none;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ch .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
 .ch.cur{border-color:var(--teal);background:var(--teal-soft)}
@@ -743,62 +788,47 @@ a.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
 .next{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
 .foot{margin:18px 6px 8px;font-size:12.5px;color:var(--muted)}
 .foot p{margin:6px 0}
-/* player */
-#player{position:fixed;left:0;right:0;bottom:0;z-index:1200;background:var(--card);border-top:1px solid var(--line);
-  padding:8px 14px calc(env(safe-area-inset-bottom) + 6px);box-shadow:0 -4px 18px rgba(0,0,0,.18);display:none}
-body.playing #player{display:block}
-#player .nm{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#player .sn{font-size:12px;color:var(--muted);margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seek{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.seek input{flex:1;accent-color:var(--accent);height:20px;margin:0}
-.ctl{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
-.ctl button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px;cursor:pointer;min-width:44px}
-.ctl button:active{background:var(--teal-soft)}
-.ctl .play{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-size:17px;display:grid;place-items:center;padding:0}
-.ctl .auto.on{color:var(--accent)}
-@media (min-width:760px){:root{--map-h:50dvh}}
+@media (min-width:760px){
+  #sheet{left:50%;right:auto;width:560px;margin-left:-280px}
+}
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Берлин пешком</h1>
-  <p id="meta"></p>
-</header>
-
-<div id="mapwrap">
-  <div id="map"></div>
-  <div class="mapbtns">
-    <button id="bFit" title="Весь маршрут" aria-label="Весь маршрут">⤢</button>
-    <button id="bLoc" title="Где я" aria-label="Где я">◎</button>
-    <button id="bBig" title="Увеличить карту" aria-label="Увеличить карту">▤</button>
-  </div>
-  <div id="mapnote"></div>
+<div id="map"></div>
+<div class="titlepill"><b>Берлин пешком</b><span id="meta"></span></div>
+<div class="mapbtns">
+  <button id="bFit" title="Весь маршрут" aria-label="Весь маршрут">⤢</button>
+  <button id="bLoc" title="Где я" aria-label="Где я">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>
+  </button>
 </div>
+<div id="mapnote"></div>
 
-<main>
-  <h2 class="sec">Точки маршрута</h2>
-  <div id="list"></div>
-  <div class="foot">
-    <p>Карта подгружается из интернета (подложка © OpenStreetMap contributors). Точки, линия маршрута и все аудио работают и без сети. Линия маршрута приблизительная.</p>
-    <p>Часы работы и условия входа взяты из вашего плана и с официальных страниц объектов, перед выходом их стоит проверить.</p>
+<div id="sheet">
+  <div id="shHead">
+    <div id="grab"><span></span></div>
+    <div id="pl">
+      <div class="pl-top">
+        <button id="bPlay" class="play" aria-label="Играть или пауза">▶</button>
+        <div class="pl-txt"><div class="nm" id="pName">—</div><div class="sn" id="pSub"></div></div>
+        <button class="ib" id="bPrev" aria-label="Предыдущая глава">⏮</button>
+        <button class="ib" id="bNext" aria-label="Следующая глава">⏭</button>
+        <button class="ib" id="bClose" aria-label="Закрыть плеер">✕</button>
+      </div>
+      <div class="seek"><span id="pCur">0:00</span><input id="pSeek" type="range" min="0" max="1000" value="0" aria-label="Перемотка"><span id="pDur">0:00</span></div>
+      <div class="pl-more">
+        <button id="bBack">−15 с</button><button id="bFwd">+15 с</button><button id="bSpeed">1×</button><button id="bAuto" class="on">Авто ➜</button>
+      </div>
+    </div>
+    <div id="chips"></div>
   </div>
-</main>
-
-<div id="player" role="region" aria-label="Плеер">
-  <div class="nm" id="pName">—</div>
-  <div class="sn" id="pSub"></div>
-  <div class="seek"><span id="pCur">0:00</span><input id="pSeek" type="range" min="0" max="1000" value="0" aria-label="Перемотка"><span id="pDur">0:00</span></div>
-  <div class="ctl">
-    <button id="bPrev" aria-label="Предыдущая глава">⏮</button>
-    <button id="bBack" aria-label="Назад на 15 секунд">−15</button>
-    <button id="bPlay" class="play" aria-label="Играть или пауза">▶</button>
-    <button id="bFwd" aria-label="Вперёд на 15 секунд">+15</button>
-    <button id="bNext" aria-label="Следующая глава">⏭</button>
-  </div>
-  <div class="ctl">
-    <button id="bSpeed">1×</button>
-    <button id="bAuto" class="auto on" title="Автоматически включать следующую главу">Авто ➜</button>
-    <button id="bClose">Закрыть</button>
+  <div id="shBody">
+    <h2 class="sec">Точки маршрута</h2>
+    <div id="list"></div>
+    <div class="foot">
+      <p>Подложка карты: © OpenStreetMap contributors. Точки, линия маршрута и аудио работают и без сети. Линия маршрута приблизительная.</p>
+      <p>Часы работы и условия входа взяты из вашего плана и с официальных страниц объектов, перед выходом их стоит проверить.</p>
+    </div>
   </div>
 </div>
 <audio id="aud" preload="auto"></audio>
@@ -817,21 +847,21 @@ window.AUDIO = {"intro": "AAAAHGZ0eXBNNEEgAAACAE00QSBpc29taXNvMgAAMA9tb292AAAAbG
 <script>
 (function(){
 "use strict";
-var DATA = {"intro": {"id": "intro", "title": "Берлин за три минуты: разделённый город", "dur": 92.2}, "stops": [{"n": 1, "time": "12:30 – 12:55", "title": "Александерплац и телебашня", "sub": "Алекс, Часы мира, Красная ратуша", "lat": 52.5209, "lng": 13.4132, "walk": "Отсюда 10 минут пешком на юго-запад мимо Красной ратуши к реке Шпрее.", "tags": ["площадь бесплатно", "башня снаружи"], "note": "Подъём на башню платный, в маршрут не входит. Смотрим снизу.", "chapters": [{"id": "alex", "title": "Александерплац и Часы мира", "lat": 52.5209, "lng": 13.4132, "dur": 79.201}, {"id": "tower", "title": "Берлинская телебашня", "lat": 52.5208, "lng": 13.4094, "dur": 73.5}, {"id": "rathaus", "title": "Красная ратуша и фонтан Нептуна", "lat": 52.5186, "lng": 13.4083, "dur": 61.4}]}, {"n": 2, "time": "12:55 – 13:50", "title": "Люстгартен, собор и Гумбольдт-форум", "sub": "Остров музеев, Берлинский дворец", "lat": 52.5181, "lng": 13.4016, "walk": "5 минут пешком по Дворцовому мосту на бульвар Унтер-ден-Линден.", "tags": ["Форум бесплатно: 1 этаж и подвалы", "Дом снаружи"], "note": "Гумбольдт-форум: суббота 10:30–18:30. Платно: терраса на крыше (3 €) и верхние этажи музеев (9 €). У форума идёт рождественский рынок, вход свободный.", "chapters": [{"id": "lustgarten", "title": "Люстгартен и Берлинский собор", "lat": 52.519, "lng": 13.4005, "dur": 87.6}, {"id": "forum", "title": "Берлинский дворец и Гумбольдт-форум", "lat": 52.5173, "lng": 13.4026, "dur": 102.901}]}, {"n": 3, "time": "13:55 – 14:25", "title": "Бебельплац и собор Святой Ядвиги", "sub": "Мемориал сожжения книг", "lat": 52.5162, "lng": 13.3942, "walk": "5 минут пешком на юг до площади Жандарменмаркт.", "tags": ["вход бесплатно"], "note": "Собор Святой Ядвиги: суббота 11:00–18:00 (по вашему плану). Внутри держитесь тише: это действующий храм.", "chapters": [{"id": "bebel", "title": "Бебельплац и мемориал сожжения книг", "lat": 52.5166, "lng": 13.3939, "dur": 97.5}, {"id": "hedwig", "title": "Собор Святой Ядвиги", "lat": 52.5156, "lng": 13.3945, "dur": 105.6}]}, {"n": 4, "time": "14:25 – 15:10", "title": "Жандарменмаркт и Немецкий собор", "sub": "Парламентская выставка бундестага", "lat": 52.5134, "lng": 13.3927, "walk": "10 минут пешком на юг по Фридрихштрассе до Чекпойнт Чарли.", "tags": ["выставка бесплатно", "рынок платный"], "note": "Немецкий собор: вт–вс 10:00–18:00, вход свободный. На площади идёт рождественский рынок «Вайнахтсцаубер» до 31 декабря, вход на сам рынок около 2 € (по выходным). Купола и здания видно и снаружи.", "chapters": [{"id": "gendarm", "title": "Жандарменмаркт и гугеноты", "lat": 52.5138, "lng": 13.3927, "dur": 97.3}, {"id": "dom", "title": "Немецкий собор и выставка бундестага", "lat": 52.5128, "lng": 13.3928, "dur": 85.7}]}, {"n": 5, "time": "15:15 – 15:35", "title": "Чекпойнт Чарли", "sub": "Пограничный переход холодной войны", "lat": 52.5075, "lng": 13.3905, "walk": "7 минут пешком на запад по Циммерштрассе.", "tags": ["круглосуточно", "бесплатно"], "note": "Люди в военной форме у перехода — актёры, фото с ними обычно платное. Платный музей Стены рядом можно пропустить. По Циммерштрассе ищите двойной ряд брусчатки: он отмечает линию Стены.", "chapters": [{"id": "charlie", "title": "Чекпойнт Чарли", "lat": 52.5075, "lng": 13.3905, "dur": 120.6}]}, {"n": 6, "time": "15:35 – 16:30", "title": "Топография террора", "sub": "Гестапо, СС и участок Берлинской стены", "lat": 52.5067, "lng": 13.3832, "walk": "Финиш. До станции U2 Potsdamer Platz около 6–10 минут пешком.", "tags": ["вход и аудиогид бесплатно", "тяжёлое место"], "note": "Закат сегодня около 16:00. Уличная часть (траншеи вдоль Стены) закрывается с наступлением темноты, внутренняя выставка работает до 20:00. Лучше сначала пройти вдоль Стены и траншей, затем идти внутрь.", "chapters": [{"id": "topo", "title": "Топография террора", "lat": 52.5067, "lng": 13.3832, "dur": 116.6}]}], "route": [[52.5209, 13.4132], [52.5208, 13.4094], [52.5195, 13.409], [52.5186, 13.4083], [52.5194, 13.4052], [52.5191, 13.403], [52.519, 13.4008], [52.5181, 13.4016], [52.5173, 13.4026], [52.5176, 13.4], [52.5178, 13.3978], [52.5173, 13.3952], [52.5168, 13.394], [52.5156, 13.3945], [52.5153, 13.3925], [52.514, 13.3925], [52.5138, 13.3927], [52.5128, 13.3928], [52.5126, 13.3898], [52.51, 13.3898], [52.5087, 13.39], [52.5075, 13.3905], [52.5073, 13.388], [52.5072, 13.385], [52.5067, 13.3832]], "homeRoute": [[52.5067, 13.3832], [52.5072, 13.3805], [52.5085, 13.3785], [52.5094, 13.3765]], "start": {"lat": 52.5209, "lng": 13.4132}, "finish": {"title": "Финиш: Potsdamer Platz", "sub": "Станции U2 Potsdamer Platz и U6 Kochstraße рядом", "lat": 52.5094, "lng": 13.3765}};
+var DATA = {"intro": {"id": "intro", "title": "Берлин за три минуты: разделённый город", "dur": 92.2}, "stops": [{"n": 1, "time": "12:30 – 12:55", "title": "Александерплац и телебашня", "sub": "Алекс, Часы мира, Красная ратуша", "lat": 52.5209, "lng": 13.4132, "walk": "Отсюда 10 минут пешком на юго-запад мимо Красной ратуши к реке Шпрее.", "tags": ["площадь бесплатно", "башня снаружи"], "note": "Подъём на башню платный, в маршрут не входит. Смотрим снизу.", "chapters": [{"id": "alex", "title": "Александерплац и Часы мира", "lat": 52.5209, "lng": 13.4132, "dur": 79.201}, {"id": "tower", "title": "Берлинская телебашня", "lat": 52.5208, "lng": 13.4094, "dur": 73.5}, {"id": "rathaus", "title": "Красная ратуша и фонтан Нептуна", "lat": 52.5186, "lng": 13.4083, "dur": 61.4}], "short": "Алекс"}, {"n": 2, "time": "12:55 – 13:50", "title": "Люстгартен, собор и Гумбольдт-форум", "sub": "Остров музеев, Берлинский дворец", "lat": 52.5181, "lng": 13.4016, "walk": "5 минут пешком по Дворцовому мосту на бульвар Унтер-ден-Линден.", "tags": ["Форум бесплатно: 1 этаж и подвалы", "Дом снаружи"], "note": "Гумбольдт-форум: суббота 10:30–18:30. Платно: терраса на крыше (3 €) и верхние этажи музеев (9 €). У форума идёт рождественский рынок, вход свободный.", "chapters": [{"id": "lustgarten", "title": "Люстгартен и Берлинский собор", "lat": 52.519, "lng": 13.4005, "dur": 87.6}, {"id": "forum", "title": "Берлинский дворец и Гумбольдт-форум", "lat": 52.5173, "lng": 13.4026, "dur": 102.901}], "short": "Остров музеев"}, {"n": 3, "time": "13:55 – 14:25", "title": "Бебельплац и собор Святой Ядвиги", "sub": "Мемориал сожжения книг", "lat": 52.5162, "lng": 13.3942, "walk": "5 минут пешком на юг до площади Жандарменмаркт.", "tags": ["вход бесплатно"], "note": "Собор Святой Ядвиги: суббота 11:00–18:00 (по вашему плану). Внутри держитесь тише: это действующий храм.", "chapters": [{"id": "bebel", "title": "Бебельплац и мемориал сожжения книг", "lat": 52.5166, "lng": 13.3939, "dur": 97.5}, {"id": "hedwig", "title": "Собор Святой Ядвиги", "lat": 52.5156, "lng": 13.3945, "dur": 105.6}], "short": "Бебельплац"}, {"n": 4, "time": "14:25 – 15:10", "title": "Жандарменмаркт и Немецкий собор", "sub": "Парламентская выставка бундестага", "lat": 52.5134, "lng": 13.3927, "walk": "10 минут пешком на юг по Фридрихштрассе до Чекпойнт Чарли.", "tags": ["выставка бесплатно", "рынок платный"], "note": "Немецкий собор: вт–вс 10:00–18:00, вход свободный. На площади идёт рождественский рынок «Вайнахтсцаубер» до 31 декабря, вход на сам рынок около 2 € (по выходным). Купола и здания видно и снаружи.", "chapters": [{"id": "gendarm", "title": "Жандарменмаркт и гугеноты", "lat": 52.5138, "lng": 13.3927, "dur": 97.3}, {"id": "dom", "title": "Немецкий собор и выставка бундестага", "lat": 52.5128, "lng": 13.3928, "dur": 85.7}], "short": "Жандарменмаркт"}, {"n": 5, "time": "15:15 – 15:35", "title": "Чекпойнт Чарли", "sub": "Пограничный переход холодной войны", "lat": 52.5075, "lng": 13.3905, "walk": "7 минут пешком на запад по Циммерштрассе.", "tags": ["круглосуточно", "бесплатно"], "note": "Люди в военной форме у перехода — актёры, фото с ними обычно платное. Платный музей Стены рядом можно пропустить. По Циммерштрассе ищите двойной ряд брусчатки: он отмечает линию Стены.", "chapters": [{"id": "charlie", "title": "Чекпойнт Чарли", "lat": 52.5075, "lng": 13.3905, "dur": 120.6}], "short": "Чекпойнт Чарли"}, {"n": 6, "time": "15:35 – 16:30", "title": "Топография террора", "sub": "Гестапо, СС и участок Берлинской стены", "lat": 52.5067, "lng": 13.3832, "walk": "Финиш. До станции U2 Potsdamer Platz около 6–10 минут пешком.", "tags": ["вход и аудиогид бесплатно", "тяжёлое место"], "note": "Закат сегодня около 16:00. Уличная часть (траншеи вдоль Стены) закрывается с наступлением темноты, внутренняя выставка работает до 20:00. Лучше сначала пройти вдоль Стены и траншей, затем идти внутрь.", "chapters": [{"id": "topo", "title": "Топография террора", "lat": 52.5067, "lng": 13.3832, "dur": 116.6}], "short": "Топография террора"}], "route": [[52.5209, 13.4132], [52.5208, 13.4094], [52.5195, 13.409], [52.5186, 13.4083], [52.5194, 13.4052], [52.5191, 13.403], [52.519, 13.4008], [52.5181, 13.4016], [52.5173, 13.4026], [52.5176, 13.4], [52.5178, 13.3978], [52.5173, 13.3952], [52.5168, 13.394], [52.5156, 13.3945], [52.5153, 13.3925], [52.514, 13.3925], [52.5138, 13.3927], [52.5128, 13.3928], [52.5126, 13.3898], [52.51, 13.3898], [52.5087, 13.39], [52.5075, 13.3905], [52.5073, 13.388], [52.5072, 13.385], [52.5067, 13.3832]], "homeRoute": [[52.5067, 13.3832], [52.5072, 13.3805], [52.5085, 13.3785], [52.5094, 13.3765]], "start": {"lat": 52.5209, "lng": 13.4132}, "finish": {"title": "Финиш: Potsdamer Platz", "sub": "Станции U2 Potsdamer Platz и U6 Kochstraße рядом", "lat": 52.5094, "lng": 13.3765}};
 var $ = function(s){return document.querySelector(s)};
 function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e}
 function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
 
-/* ---------- плоский список глав ---------- */
-var chapters=[]; // {id,title,sub,lat,lng,dur,stop}
+/* ---------- главы ---------- */
+var chapters=[];
 chapters.push({id:DATA.intro.id,title:DATA.intro.title,sub:"Вступление",dur:DATA.intro.dur,stop:0});
 DATA.stops.forEach(function(s){ s.chapters.forEach(function(c){ chapters.push({id:c.id,title:c.title,sub:s.n+". "+s.title,lat:c.lat,lng:c.lng,dur:c.dur,stop:s.n}); }); });
 function chIndex(id){for(var i=0;i<chapters.length;i++) if(chapters[i].id===id) return i; return -1}
 var totalSec=chapters.reduce(function(a,c){return a+c.dur},0);
-$("#meta").textContent = DATA.stops.length+" точек · "+chapters.length+" аудиоглав · "+Math.round(totalSec/60)+" мин озвучки · входы бесплатно · около 3,5–4 часов";
+$("#meta").textContent = DATA.stops.length+" точек · "+chapters.length+" глав · "+Math.round(totalSec/60)+" мин";
 
 /* ---------- карта ---------- */
-var map=L.map("map",{zoomControl:true,attributionControl:true,tap:true}).setView([52.5150,13.3990],15);
+var map=L.map("map",{zoomControl:true,attributionControl:true,tap:true,zoomSnap:0.5}).setView([52.5150,13.3990],15);
 map.attributionControl.setPrefix("");
 map.zoomControl.setPosition("bottomright");
 var PROVIDERS=[
@@ -844,12 +874,12 @@ function useProvider(i){
   provIdx=i; loaded=0; errors=0;
   var p=PROVIDERS[i];
   tileLayer=L.tileLayer(p.url,p.opt);
-  tileLayer.on("tileload",function(){loaded++; if(loaded>0) $("#mapnote").style.display="none"});
+  tileLayer.on("tileload",function(){loaded++; $("#mapnote").style.display="none"});
   tileLayer.on("tileerror",function(){
     errors++;
     if(loaded===0 && errors>=6){
       if(provIdx<PROVIDERS.length-1){ useProvider(provIdx+1); }
-      else { var n=$("#mapnote"); n.textContent="Нет интернета или тайлы заблокированы: подложка не загрузилась, но точки и маршрут на месте."; n.style.display="block"; }
+      else { var n=$("#mapnote"); n.textContent="Нет интернета: подложка не загрузилась, но точки и маршрут на месте."; n.style.display="block"; }
     }
   });
   tileLayer.addTo(map);
@@ -861,74 +891,102 @@ L.polyline(DATA.route,{color:"#b4412b",weight:5,opacity:.95,dashArray:"1 10",lin
 L.polyline(DATA.homeRoute,{color:"#2f5d62",weight:4,opacity:.9,dashArray:"4 8",lineCap:"round"}).addTo(map);
 
 function dist(a,b,c,d){var R=6371000,r=Math.PI/180,dl=(c-a)*r,dg=(d-b)*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x))}
+function pinIcon(label,cls){return L.divIcon({className:"",html:'<div class="pin '+(cls||"")+'"><b>'+label+'</b></div>',iconSize:[34,34],iconAnchor:[8,34],popupAnchor:[9,-34]})}
+function navLink(lat,lng){return "https://www.google.com/maps/dir/?api=1&destination="+lat+","+lng+"&travelmode=walking"}
 
-var pinEls={}, subEls={}, cardEls={};
-function pinIcon(label,cls){return L.divIcon({className:"",html:'<div class="pin '+(cls||"")+'"><b>'+label+'</b></div>',iconSize:[34,34],iconAnchor:[8,34]})}
-var bounds=L.latLngBounds(DATA.route);
-DATA.stops.forEach(function(s){
-  var m=L.marker([s.lat,s.lng],{icon:pinIcon(s.n),title:s.title,zIndexOffset:500}).addTo(map);
-  m.on("click",function(){ openStop(s.n,true) });
-  s._m=m;
-  s.chapters.forEach(function(c){
-    if(dist(s.lat,s.lng,c.lat,c.lng)>45){
-      var cm=L.marker([c.lat,c.lng],{icon:L.divIcon({className:"",html:'<div class="sub" id="sub-'+c.id+'"></div>',iconSize:[16,16],iconAnchor:[8,8]}),title:c.title}).addTo(map);
-      cm.on("click",function(){ play(c.id); map.flyTo([c.lat,c.lng],Math.max(map.getZoom(),17),{duration:.6}); });
-    }
-  });
-});
-var fin=L.marker([DATA.finish.lat,DATA.finish.lng],{icon:pinIcon("U2","fin"),title:DATA.finish.title}).addTo(map);
-fin.on("click",function(){ goCard("card-fin"); });
-var st=L.marker([DATA.start.lat,DATA.start.lng],{icon:pinIcon("🚆","st"),title:"Старт"}).addTo(map);
-st.on("click",function(){ goCard("card-start"); });
-function fitAll(){ map.fitBounds(bounds,{padding:[30,30]}) }
-$("#bFit").onclick=fitAll;
-setTimeout(function(){map.invalidateSize();fitAll()},50);
-$("#bBig").onclick=function(){var w=$("#mapwrap");w.classList.toggle("big");setTimeout(function(){map.invalidateSize()},280)};
-window.addEventListener("resize",function(){map.invalidateSize()});
-
-/* геопозиция */
-var watchId=null, meMarker=null, meCircle=null;
-$("#bLoc").onclick=function(){
-  var b=$("#bLoc"), n=$("#mapnote");
-  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;b.classList.remove("on");if(meMarker){map.removeLayer(meMarker);map.removeLayer(meCircle);meMarker=meCircle=null}return}
-  if(!navigator.geolocation){n.textContent="Браузер не даёт доступ к геопозиции.";n.style.display="block";return}
-  var first=true;
-  watchId=navigator.geolocation.watchPosition(function(p){
-    var ll=[p.coords.latitude,p.coords.longitude];
-    if(!meMarker){meMarker=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:2000}).addTo(map);meCircle=L.circle(ll,{radius:p.coords.accuracy,color:"#1a73e8",weight:1,fillOpacity:.1}).addTo(map)}
-    else{meMarker.setLatLng(ll);meCircle.setLatLng(ll);meCircle.setRadius(p.coords.accuracy)}
-    if(first){first=false;map.flyTo(ll,Math.max(map.getZoom(),16),{duration:.6})}
-    b.classList.add("on");
-  },function(e){
-    watchId=null;b.classList.remove("on");
-    n.textContent="Не удалось определить место. Разрешите геолокацию для браузера. Если файл открыт не в браузере, откройте его в Chrome или Safari.";n.style.display="block";setTimeout(function(){n.style.display="none"},6000);
-  },{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
-};
-
-/* ---------- список точек ---------- */
-var list=$("#list");
 function chBtn(c){
-  var i=chIndex(c.id), ch=chapters[i];
-  var b=el("button","ch"); b.id="ch-"+c.id; b.type="button";
+  var ch=chapters[chIndex(c.id)];
+  var b=el("button","ch"); b.dataset.id=c.id; b.type="button";
   b.innerHTML='<span class="ic">▶</span><span class="t"></span><span class="d">'+fmt(ch.dur)+'</span><span class="bar"></span>';
   b.querySelector(".t").textContent=c.title;
   b.onclick=function(){ if(cur===c.id && !aud.paused){aud.pause()} else play(c.id) };
   return b;
 }
-function goCard(id){var c=document.getElementById(id); if(!c) return; c.scrollIntoView({behavior:"smooth",block:"start"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash")}
-function openStop(n,fromMap){
-  var s=DATA.stops[n-1];
-  Object.keys(pinEls).forEach(function(k){pinEls[k].classList.remove("active")});
-  map.flyTo([s.lat,s.lng],Math.max(map.getZoom(),16),{duration:.6});
-  goCard("card-"+n);
-}
-function navLink(lat,lng){return "https://www.google.com/maps/dir/?api=1&destination="+lat+","+lng+"&travelmode=walking"}
 
-// старт
+var bounds=L.latLngBounds(DATA.route);
+function popupFor(s, only){
+  var d=el("div","pop");
+  if(!only){
+    d.appendChild(el("div","tm",s.time));
+    var h=el("h4"); h.textContent=s.title; d.appendChild(h);
+    var sb=el("div","sb"); sb.textContent=s.sub; d.appendChild(sb);
+  } else {
+    var sb2=el("div","sb"); sb2.textContent=s.n+". "+s.title; d.appendChild(sb2);
+  }
+  var chs=el("div","chs");
+  (only?[only]:s.chapters).forEach(function(c){chs.appendChild(chBtn(c))});
+  d.appendChild(chs);
+  if(!only){ var a=el("a","btn"); a.target="_blank"; a.rel="noopener"; a.href=navLink(s.lat,s.lng); a.textContent="Пешком сюда"; d.appendChild(a); }
+  return d;
+}
+var popOpts={maxWidth:290,autoPanPaddingTopLeft:[20,70],autoPanPaddingBottomRight:[78,20],closeButton:true};
+DATA.stops.forEach(function(s){
+  var m=L.marker([s.lat,s.lng],{icon:pinIcon(s.n),title:s.title,zIndexOffset:500}).addTo(map);
+  m.bindPopup(popupFor(s),popOpts);
+  m.on("click",function(){ closeSheet(); });
+  s._m=m;
+  s.chapters.forEach(function(c){
+    if(dist(s.lat,s.lng,c.lat,c.lng)>45){
+      var cm=L.marker([c.lat,c.lng],{icon:L.divIcon({className:"",html:'<div class="sub" data-sub="'+c.id+'"></div>',iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-8]}),title:c.title}).addTo(map);
+      cm.bindPopup(popupFor(s,c),popOpts);
+      cm.on("click",function(){ closeSheet(); });
+    }
+  });
+});
+map.on("popupopen",function(){ setUI() });
+var fin=L.marker([DATA.finish.lat,DATA.finish.lng],{icon:pinIcon("U2","fin"),title:DATA.finish.title}).addTo(map);
+fin.on("click",function(){ openSheet(); goCard("card-fin"); });
+
+function fitAll(){ map.fitBounds(bounds,{padding:[40,40]}) }
+$("#bFit").onclick=function(){ map.closePopup(); fitAll() };
+setTimeout(function(){map.invalidateSize();fitAll()},60);
+window.addEventListener("resize",function(){map.invalidateSize()});
+
+/* ---------- шторка ---------- */
+var sheet=$("#sheet"), head=$("#shHead");
+function setPeek(){ document.documentElement.style.setProperty("--peek",head.offsetHeight+"px"); map.invalidateSize({pan:false}); }
+if(window.ResizeObserver){ new ResizeObserver(setPeek).observe(head) }
+setPeek();
+function openSheet(){ sheet.classList.add("open") }
+function closeSheet(){ sheet.classList.remove("open") }
+(function(){
+  var g=$("#grab"), y0=null, dy=0, base=0, moved=false, H=0;
+  g.addEventListener("pointerdown",function(e){
+    y0=e.clientY; dy=0; moved=false; H=sheet.offsetHeight; base=sheet.classList.contains("open")?0:(H-head.offsetHeight);
+    sheet.classList.add("drag"); try{g.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  g.addEventListener("pointermove",function(e){
+    if(y0===null) return; dy=e.clientY-y0; if(Math.abs(dy)>6) moved=true;
+    var t=Math.min(Math.max(base+dy,0),H-head.offsetHeight); sheet.style.transform="translateY("+t+"px)";
+  });
+  function end(){
+    if(y0===null) return;
+    sheet.classList.remove("drag"); sheet.style.transform="";
+    if(!moved){ sheet.classList.toggle("open") }
+    else if(dy<-30){ openSheet() } else if(dy>30){ closeSheet() }
+    y0=null;
+  }
+  g.addEventListener("pointerup",end); g.addEventListener("pointercancel",end);
+})();
+
+/* ---------- чипы ---------- */
+var chips=$("#chips");
+(function(){
+  var c0=el("button","chip alt",'<i>🚆</i>Вступление'); c0.onclick=function(){ play(DATA.intro.id) }; chips.appendChild(c0);
+  DATA.stops.forEach(function(s){
+    var c=el("button","chip",'<i>'+s.n+'</i><span></span>'); c.querySelector("span").textContent=s.short;
+    c.onclick=function(){ closeSheet(); map.flyTo([s.lat,s.lng],17,{duration:.7}); map.once("moveend",function(){ s._m.openPopup() }); };
+    chips.appendChild(c);
+  });
+  var cf=el("button","chip alt",'<i>U2</i>Финиш'); cf.onclick=function(){ closeSheet(); map.flyTo([DATA.finish.lat,DATA.finish.lng],16,{duration:.7}); }; chips.appendChild(cf);
+})();
+
+/* ---------- список ---------- */
+var list=$("#list");
+function goCard(id){var c=document.getElementById(id); if(!c) return; setTimeout(function(){ c.scrollIntoView({behavior:"smooth",block:"start"}); },300); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash")}
 (function(){
   var c=el("section","card"); c.id="card-start";
   var h=el("div","head"); h.innerHTML='<div class="badge alt">🚆</div><div><div class="time">до 12:30</div><h3>Дорога до старта</h3><div class="subt">Kantstraße 48 → Alexanderplatz</div></div>';
-  h.onclick=function(){map.flyTo([DATA.start.lat,DATA.start.lng],14,{duration:.6})};
   c.appendChild(h);
   c.appendChild(el("div","info",'<ul><li><b>S-Bahn, быстрее всего (~26 мин):</b> до станции S Charlottenburg около 8 минут пешком, дальше S3 или S5 на восток до Alexanderplatz. Проверьте в навигаторе: ближе может оказаться S Savignyplatz на тех же линиях.</li><li><b>Метро (~38 мин):</b> около 12 минут пешком до U Bismarckstraße, дальше U2 без пересадок до Alexanderplatz.</li><li><b>Билет AB:</b> около 4 € в одну сторону.</li></ul>'));
   c.appendChild(el("div","note","Пока едете, включите вступление. Оно займёт около "+Math.round(DATA.intro.dur/60)+" мин."));
@@ -937,13 +995,12 @@ function navLink(lat,lng){return "https://www.google.com/maps/dir/?api=1&destina
   c.appendChild(r);
   list.appendChild(c);
 })();
-
 DATA.stops.forEach(function(s){
-  var c=el("section","card"); c.id="card-"+s.n; cardEls[s.n]=c;
+  var c=el("section","card"); c.id="card-"+s.n;
   var h=el("div","head");
   h.innerHTML='<div class="badge">'+s.n+'</div><div><div class="time">'+s.time+'</div><h3></h3><div class="subt"></div></div>';
   h.querySelector("h3").textContent=s.title; h.querySelector(".subt").textContent=s.sub;
-  h.onclick=function(){ map.flyTo([s.lat,s.lng],17,{duration:.6}); };
+  h.onclick=function(){ closeSheet(); map.flyTo([s.lat,s.lng],17,{duration:.7}); map.once("moveend",function(){ s._m.openPopup() }); };
   c.appendChild(h);
   var tags=el("div","tags"); s.tags.forEach(function(t){var x=el("span","tag"); x.textContent=t; tags.appendChild(x)}); c.appendChild(tags);
   if(s.note){var n=el("div","note"); n.textContent=s.note; c.appendChild(n)}
@@ -953,19 +1010,83 @@ DATA.stops.forEach(function(s){
   var nx=el("div","next"); nx.textContent="➜ "+s.walk; c.appendChild(nx);
   list.appendChild(c);
 });
-
 (function(){
   var f=DATA.finish;
   var c=el("section","card"); c.id="card-fin";
   var h=el("div","head"); h.innerHTML='<div class="badge alt">U2</div><div><div class="time">около 16:30</div><h3></h3><div class="subt"></div></div>';
   h.querySelector("h3").textContent=f.title; h.querySelector(".subt").textContent=f.sub;
-  h.onclick=function(){map.flyTo([f.lat,f.lng],16,{duration:.6})};
+  h.onclick=function(){ closeSheet(); map.flyTo([f.lat,f.lng],16,{duration:.7}) };
   c.appendChild(h);
   c.appendChild(el("div","info",'<ul><li><b>Обратно:</b> U2 от Potsdamer Platz без пересадок до Bismarckstraße, дальше пешком до Kantstraße 48 (около 12 минут).</li><li><b>Бюджет:</b> транспорт около 8 € (два билета AB), входы 0 €, еда и напитки по желанию.</li></ul>'));
   var r=el("div","row"); r.innerHTML='<a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin='+f.lat+','+f.lng+'&destination=Kantstra%C3%9Fe+48,+Berlin&travelmode=transit">Маршрут домой</a>';
   c.appendChild(r);
   list.appendChild(c);
 })();
+
+/* ---------- где я: точка + направление ---------- */
+var watchId=null, meMarker=null, meCircle=null, meCone=null, follow=false, heading=null, lastCompass=0, compassOn=false;
+var btnLoc=$("#bLoc"), note=$("#mapnote");
+function showNote(t,ms){note.textContent=t;note.style.display="block"; if(ms) setTimeout(function(){note.style.display="none"},ms)}
+function setHeading(h){
+  if(h==null||isNaN(h)) return;
+  if(heading==null) heading=h; else { var d=((h-heading+540)%360)-180; heading=(heading+d*0.3+360)%360; }
+  if(meCone){ meCone.style.display="block"; meCone.style.transform="rotate("+heading.toFixed(1)+"deg)"; }
+}
+function onOrient(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==="number" && !isNaN(e.webkitCompassHeading)) h=e.webkitCompassHeading;
+  else if((e.type==="deviceorientationabsolute"||e.absolute) && e.alpha!=null) h=360-e.alpha;
+  if(h==null) return;
+  var a=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(window.orientation||0);
+  lastCompass=Date.now(); setHeading((h+a+360)%360);
+}
+function startCompass(){
+  if(compassOn) return;
+  compassOn=true;
+  window.addEventListener("deviceorientationabsolute",onOrient,true);
+  if(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function"){
+    try{
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if(r==="granted"){ window.addEventListener("deviceorientation",onOrient,true); }
+        else showNote("Доступ к компасу отклонён: направление будет видно только в движении.",5000);
+      }).catch(function(){});
+    }catch(e){}
+  } else {
+    window.addEventListener("deviceorientation",onOrient,true);
+  }
+}
+function stopTracking(){
+  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
+  window.removeEventListener("deviceorientation",onOrient,true); window.removeEventListener("deviceorientationabsolute",onOrient,true); compassOn=false;
+  if(meMarker){map.removeLayer(meMarker);map.removeLayer(meCircle);meMarker=meCircle=meCone=null}
+  heading=null; follow=false; btnLoc.classList.remove("on","dim");
+}
+btnLoc.onclick=function(){
+  if(watchId!==null){
+    if(follow){ stopTracking(); }
+    else { follow=true; btnLoc.classList.add("on"); btnLoc.classList.remove("dim"); if(meMarker) map.flyTo(meMarker.getLatLng(),Math.max(map.getZoom(),17),{duration:.6}); }
+    return;
+  }
+  startCompass(); // iOS: запрос разрешения должен идти прямо из нажатия
+  if(!navigator.geolocation){showNote("Браузер не даёт доступ к геопозиции.",5000);return}
+  var first=true; follow=true; btnLoc.classList.add("on");
+  watchId=navigator.geolocation.watchPosition(function(p){
+    var ll=[p.coords.latitude,p.coords.longitude];
+    if(!meMarker){
+      meMarker=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="me-wrap"><div class="cone"></div><div class="dot"></div></div>',iconSize:[90,90],iconAnchor:[45,45]}),zIndexOffset:2000,interactive:false}).addTo(map);
+      meCircle=L.circle(ll,{radius:p.coords.accuracy,color:"#1a73e8",weight:1,fillOpacity:.1,interactive:false}).addTo(map);
+      meCone=meMarker.getElement().querySelector(".cone");
+      if(heading!=null) setHeading(heading);
+    } else {meMarker.setLatLng(ll);meCircle.setLatLng(ll);meCircle.setRadius(p.coords.accuracy)}
+    if(p.coords.heading!=null && !isNaN(p.coords.heading) && p.coords.speed>0.8 && Date.now()-lastCompass>3000) setHeading(p.coords.heading);
+    if(first){first=false;map.flyTo(ll,Math.max(map.getZoom(),16.5),{duration:.7})}
+    else if(follow){map.panTo(ll,{animate:true,duration:.5})}
+  },function(){
+    stopTracking();
+    showNote("Не удалось определить место. Разрешите геолокацию для сайта в настройках браузера.",6000);
+  },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+};
+map.on("dragstart",function(){ if(watchId!==null && follow){ follow=false; btnLoc.classList.remove("on"); btnLoc.classList.add("dim"); } });
 
 /* ---------- плеер ---------- */
 var aud=$("#aud"), cur=null, blobs={}, autoNext=true, speeds=[1,1.15,1.3,0.9], sp=0;
@@ -978,28 +1099,24 @@ function blobUrl(id){
 }
 function setUI(){
   document.querySelectorAll(".ch").forEach(function(b){
-    var on=cur && b.id==="ch-"+cur;
+    var on=cur && b.dataset.id===cur;
     b.classList.toggle("cur",!!on);
-    var ic=b.querySelector(".ic"); ic.textContent = (on && !aud.paused) ? "❚❚" : "▶";
+    b.querySelector(".ic").textContent=(on && !aud.paused)?"❚❚":"▶";
     if(!on) b.querySelector(".bar").style.width="0";
   });
-  document.querySelectorAll(".sub").forEach(function(x){x.classList.toggle("active", cur && x.id==="sub-"+cur)});
-  $("#bPlay").textContent = aud.paused ? "▶" : "❚❚";
-  var ci=chapters.length&&cur?chIndex(cur):-1;
+  document.querySelectorAll("[data-sub]").forEach(function(x){x.classList.toggle("active", !!cur && x.dataset.sub===cur)});
+  $("#bPlay").textContent=aud.paused?"▶":"❚❚";
   document.querySelectorAll(".pin").forEach(function(p){p.classList.remove("active")});
-  if(ci>=0 && chapters[ci].stop>0){ var s=DATA.stops[chapters[ci].stop-1]; if(s&&s._m){ var e=s._m.getElement(); if(e){var pe=e.querySelector(".pin"); if(pe) pe.classList.add("active")} } }
+  var ci=cur?chIndex(cur):-1;
+  if(ci>=0 && chapters[ci].stop>0){ var s=DATA.stops[chapters[ci].stop-1]; var e=s._m.getElement(); if(e){var pe=e.querySelector(".pin"); if(pe) pe.classList.add("active")} }
 }
 function play(id){
   var ci=chIndex(id); if(ci<0) return;
   if(cur!==id){
     cur=id; aud.src=blobUrl(id); aud.playbackRate=speeds[sp];
-    $("#pName").textContent=chapters[ci].title; $("#pSub").textContent=chapters[ci].sub+" · глава "+(ci+1)+" из "+chapters.length;
+    $("#pName").textContent=chapters[ci].title; $("#pSub").textContent=chapters[ci].sub+" · "+(ci+1)+"/"+chapters.length;
     $("#pDur").textContent=fmt(chapters[ci].dur); $("#pSeek").value=0;
-    var c=chapters[ci];
-    if(c.lat){ map.flyTo([c.lat,c.lng],Math.max(map.getZoom(),16),{duration:.6}) }
-    if("mediaSession" in navigator){
-      navigator.mediaSession.metadata=new MediaMetadata({title:c.title,artist:"Берлин пешком",album:c.sub});
-    }
+    if("mediaSession" in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:chapters[ci].title,artist:"Берлин пешком",album:chapters[ci].sub}); }
   }
   document.body.classList.add("playing");
   var p=aud.play(); if(p&&p.catch) p.catch(function(){});
@@ -1008,13 +1125,14 @@ function play(id){
 function step(d){ var ci=chIndex(cur)+d; if(ci>=0&&ci<chapters.length) play(chapters[ci].id) }
 aud.addEventListener("play",setUI); aud.addEventListener("pause",setUI);
 aud.addEventListener("ended",function(){ var ci=chIndex(cur); if(autoNext && ci<chapters.length-1) step(1); else setUI(); });
+var seeking=false, sk=$("#pSeek");
 aud.addEventListener("timeupdate",function(){
+  if(cur===null) return;
   var d=aud.duration||chapters[chIndex(cur)].dur;
   $("#pCur").textContent=fmt(aud.currentTime); $("#pDur").textContent=fmt(d);
-  if(!seeking) $("#pSeek").value=Math.round(1000*aud.currentTime/d);
-  var b=document.querySelector("#ch-"+cur+" .bar"); if(b) b.style.width=(100*aud.currentTime/d)+"%";
+  if(!seeking) sk.value=Math.round(1000*aud.currentTime/d);
+  document.querySelectorAll('.ch[data-id="'+cur+'"] .bar').forEach(function(b){ b.style.width=(100*aud.currentTime/d)+"%" });
 });
-var seeking=false, sk=$("#pSeek");
 sk.addEventListener("input",function(){seeking=true; var d=aud.duration||0; $("#pCur").textContent=fmt(d*sk.value/1000)});
 sk.addEventListener("change",function(){var d=aud.duration||0; aud.currentTime=d*sk.value/1000; seeking=false});
 $("#bPlay").onclick=function(){ if(!cur) return; aud.paused?aud.play():aud.pause() };
