@@ -117,7 +117,7 @@ def build_tour(tid, lang):
             "heardKey": tour.get("heardKey", "berlin-walk-heard:" + tid), "introAtStart": bool(tour.get("introAtStart"))}
     total = intro["dur"] + sum(c["dur"] for s in stops for c in s["chapters"]) + sum(x["dur"] for v in road.values() for x in v)
     card = {"id": tid, "lang": lang, "title": t["title"], "theme": t.get("theme", ""), "start": t.get("start", ""), "end": t.get("end", ""),
-            "min": int(round(total / 60)), "km": data["km"], "stops": len(stops)}
+            "min": int(round(total / 60)), "km": data["km"], "stops": len(stops), "lat": guided[0][0], "lng": guided[0][1]}
     deploy = tour.get("deployAudio", {}).get(lang, "berlin-walk-audio/%s/%s" % (tid, lang))
     return data, files, card, deploy
 

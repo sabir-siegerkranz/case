@@ -866,7 +866,9 @@ a.pk-card:active{transform:scale(.99)}
 .pk-start{font-size:13px;color:var(--muted);margin-top:3px}
 .pk-go{display:inline-block;margin-top:11px;background:var(--accent);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
 #pkMsg{color:var(--muted);font-size:14px}
-a.pk-sim{display:block;margin:-4px 6px 18px;font-size:13.5px;font-weight:600;color:var(--accent)}
+.pk-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-2px 6px 20px}
+.pk-links a{font-size:13.5px;font-weight:600;color:var(--accent);padding:4px 0}
+.pk-sub div{margin:0 0 4px}
 .tours-link{margin:2px 6px 10px;font-size:14px;font-weight:600;color:var(--accent)}
 </style>
 </head>
@@ -943,7 +945,7 @@ a.pk-sim{display:block;margin:-4px 6px 18px;font-size:13.5px;font-weight:600;col
 //# sourceMappingURL=leaflet.js.map
 </script>
 <script>
-window.TOURS = [{"id": "museum-island", "lang": "en", "title": "Museum Island from the outside", "theme": "Five museums in a hundred years: built by kings, broken by war, repaired in plain sight.", "start": "Lustgarten, by the fountain (U5 Museumsinsel)", "end": "Bode-Museum", "min": 27, "km": 1.0, "stops": 7, "file": "berlin-walk-tours/museum-island.en.js?v=e4e59e4d", "order": 10}, {"id": "classic-ru", "lang": "ru", "title": "Классический маршрут", "theme": "От Александерплац до Потсдамской площади: весь исторический центр за одну прогулку", "start": "Александерплац, Часы мира", "end": "Потсдамская площадь", "min": 77, "km": 4.8, "stops": 6, "file": "berlin-walk-tours/classic-ru.ru.js?v=78d552b3", "order": 100}];
+window.TOURS = [{"id": "museum-island", "lang": "en", "title": "Museum Island from the outside", "theme": "Five museums in a hundred years: built by kings, broken by war, repaired in plain sight.", "start": "Lustgarten, by the fountain (U5 Museumsinsel)", "end": "Bode-Museum", "min": 27, "km": 1.0, "stops": 7, "lat": 52.51866, "lng": 13.39959, "file": "berlin-walk-tours/museum-island.en.js?v=e4e59e4d", "order": 10}, {"id": "classic-ru", "lang": "ru", "title": "Классический маршрут", "theme": "От Александерплац до Потсдамской площади: весь исторический центр за одну прогулку", "start": "Александерплац, Часы мира", "end": "Потсдамская площадь", "min": 77, "km": 4.8, "stops": 6, "lat": 52.52135, "lng": 13.41325, "file": "berlin-walk-tours/classic-ru.ru.js?v=78d552b3", "order": 100}];
 </script>
 <script>
 (function(){
@@ -958,7 +960,9 @@ var STR={
 ru:{
   simLink:"Послушать дома: точка сама идёт по маршруту ➜", simMeta:"прогулка из дома", simNote:"Прогулка из дома: точка идёт по маршруту сама, записи включаются как на улице.",
   app:"Берлин пешком", choose:"Выберите экскурсию", open:"Открыть ➜", allTours:"← Все экскурсии",
-  cardMeta:function(min,km,n){ return min+" мин · "+String(km).replace(".",",")+" км · "+n+" "+plural(n,"остановка","остановки","остановок") },
+  tagline:"Аудиогид для прогулки. Выберите экскурсию, дойдите до старта и нажмите «Начать»: записи включаются сами, пока вы идёте.", toStart:"Как дойти до старта ➜",
+  geoFailGuide:"Нет доступа к геолокации, поэтому гид не может включать записи сам. Откройте список ☰ и включайте записи вручную. Или разрешите геолокацию для сайта и обновите страницу.",
+  cardMeta:function(min,km,n){ return min+" мин аудио · "+String(km).replace(".",",")+" км · "+n+" "+plural(n,"остановка","остановки","остановок") },
   cardStart:function(s){ return "Старт: "+s },
   loadFail:"Не удалось загрузить экскурсию. Проверьте связь и обновите страницу.",
   intro:"Вступление", introSub:function(m){ return "Около "+m+" мин. Послушайте до старта." }, finish:"Финиш",
@@ -1006,7 +1010,9 @@ ru:{
 en:{
   simLink:"Try it from home: the dot walks the route for you ➜", simMeta:"walk from home", simNote:"Walk from home: the dot follows the route by itself and the recordings start as they would outside.",
   app:"Berlin on foot", choose:"Choose a tour", open:"Open ➜", allTours:"← All tours",
-  cardMeta:function(min,km,n){ return min+" min · "+km+" km · "+n+(n===1?" stop":" stops") },
+  tagline:"An audio guide for walking. Pick a tour, get to its start and press Start: the recordings play by themselves as you move.", toStart:"Walk to the start ➜",
+  geoFailGuide:"No access to your location, so the guide cannot start recordings by itself. Open the list ☰ and play them by hand. Or allow location for this site and reload the page.",
+  cardMeta:function(min,km,n){ return min+" min of audio · "+km+" km · "+n+(n===1?" stop":" stops") },
   cardStart:function(s){ return "Start: "+s },
   loadFail:"Could not load the tour. Check your connection and reload the page.",
   intro:"Intro", introSub:function(m){ return "About "+m+" min. Listen before you set off." }, finish:"Finish",
@@ -1059,16 +1065,19 @@ function tourUrl(t){ return location.pathname+"?tour="+encodeURIComponent(t.id)+
 function showPicker(msg){
   var seen={}, subs=[], box=$("#pkList"); box.innerHTML="";
   TOURS.forEach(function(t){
-    var S=STR[t.lang]||STR.en; if(!seen[t.lang]){ seen[t.lang]=1; subs.push(S.choose) }
+    var S=STR[t.lang]||STR.en; if(!seen[t.lang]){ seen[t.lang]=1; subs.push(S.tagline) }
     var a=el("a","pk-card"); a.href=tourUrl(t); a.lang=t.lang;
     a.innerHTML='<h2><span></span><i class="pk-lang"></i></h2><p class="pk-theme"></p><div class="pk-meta"></div><div class="pk-start"></div><span class="pk-go"></span>';
     a.querySelector("h2 span").textContent=t.title; a.querySelector(".pk-lang").textContent=t.lang.toUpperCase();
     a.querySelector(".pk-theme").textContent=t.theme; a.querySelector(".pk-meta").textContent=S.cardMeta(t.min,t.km,t.stops);
     a.querySelector(".pk-start").textContent=t.start?S.cardStart(t.start):""; a.querySelector(".pk-go").textContent=S.open;
     box.appendChild(a);
-    var b=el("a","pk-sim"); b.href=tourUrl(t)+"&sim=1"; b.lang=t.lang; b.textContent=S.simLink; box.appendChild(b);
+var row=el("div","pk-links"); row.lang=t.lang;
+    var w=el("a","pk-way"); w.href="https://www.google.com/maps/dir/?api=1&destination="+t.lat+","+t.lng+"&travelmode=walking"; w.target="_blank"; w.rel="noopener"; w.textContent=S.toStart; row.appendChild(w);
+    var b=el("a","pk-sim"); b.href=tourUrl(t)+"&sim=1"; b.textContent=S.simLink; row.appendChild(b);
+    box.appendChild(row);
   });
-  $("#pkSub").textContent=subs.join(" · "); $("#pkMsg").textContent=msg||"";
+  var ps=$("#pkSub"); ps.innerHTML=""; subs.forEach(function(x){ var d=el("div"); d.textContent=x; ps.appendChild(d) }); $("#pkMsg").textContent=msg||"";
   document.body.classList.add("pick");
 }
 function loadTour(t){
@@ -1336,7 +1345,7 @@ function stopTracking(){
 }
 btnLoc.onclick=function(){
   if(watchId!==null){
-    if(follow){ stopTracking(); }
+    if(follow && !guide){ stopTracking(); }
     else { follow=true; btnLoc.classList.add("on"); btnLoc.classList.remove("dim"); if(meMarker) map.flyTo(meMarker.getLatLng(),Math.max(map.getZoom(),17),{duration:.6}); }
     return;
   }
@@ -1358,8 +1367,8 @@ btnLoc.onclick=function(){
   },function(err){
     // временный сбой GPS не выключает отслеживание: оно само продолжится
     if(err && err.code!==1){ showNote(T.gpsLost,3000); return }
-    stopTracking();
-    showNote(T.geoFail,6000);
+    var wasGuide=guide; stopTracking();
+    showNote(wasGuide ? T.geoFailGuide : T.geoFail, wasGuide ? 30000 : 6000);
   },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 };
 map.on("dragstart",function(){ if(watchId!==null && follow){ follow=false; btnLoc.classList.remove("on"); btnLoc.classList.add("dim"); } });
@@ -1605,7 +1614,7 @@ function legPath(leg){
 }
 var markId=null, markLayer=null;
 function markPlace(){
-  var id=(cur!==null && document.body.classList.contains("playing")) ? cur : null;
+  var id=(cur!==null && document.body.classList.contains("playing") && !aud.ended) ? cur : null;
   if(id===markId) return; markId=id;
   if(markLayer){ map.removeLayer(markLayer); markLayer=null }
   if(!id) return;
@@ -1649,7 +1658,7 @@ function nextText(){
 }
 var nowBox=$("#now");
 function renderNow(){
-  var on=cur!==null && document.body.classList.contains("playing");
+  var on=cur!==null && document.body.classList.contains("playing") && !aud.ended;
   // карточка гида (подсказка или кнопка «Идём дальше») уже всё объясняет: «тишину» рядом не показываем
   var cardBusy=!!hintEl.textContent || btnGo.style.display==="block";
   var k=on?kindOf(cur):"idle";
