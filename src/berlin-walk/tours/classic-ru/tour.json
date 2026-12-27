@@ -1,0 +1,493 @@
+{
+ "id": "classic-ru",
+ "langs": [
+  "ru"
+ ],
+ "heardKey": "berlin-walk-heard",
+ "deployAudio": {
+  "ru": "berlin-walk-audio"
+ },
+ "intro": "intro",
+ "legOrder": [
+  "alex_tower",
+  "tower_rathaus",
+  "rathaus_lustgarten",
+  "lustgarten_forum",
+  "forum_bebel",
+  "bebel_hedwig",
+  "hedwig_gendarm",
+  "gendarm_dom",
+  "dom_charlie",
+  "charlie_topo",
+  "topo_finish"
+ ],
+ "stops": [
+  {
+   "n": 1,
+   "lat": 52.5209,
+   "lng": 13.4132,
+   "chapters": [
+    {
+     "id": "alex",
+     "lat": 52.5209,
+     "lng": 13.4132
+    },
+    {
+     "id": "tower",
+     "lat": 52.5208,
+     "lng": 13.4094
+    },
+    {
+     "id": "rathaus",
+     "lat": 52.5186,
+     "lng": 13.4083
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "lat": 52.5181,
+   "lng": 13.4016,
+   "chapters": [
+    {
+     "id": "lustgarten",
+     "lat": 52.519,
+     "lng": 13.4005
+    },
+    {
+     "id": "forum",
+     "lat": 52.5173,
+     "lng": 13.4026
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "lat": 52.5162,
+   "lng": 13.3942,
+   "chapters": [
+    {
+     "id": "bebel",
+     "lat": 52.5166,
+     "lng": 13.3939
+    },
+    {
+     "id": "hedwig",
+     "lat": 52.5156,
+     "lng": 13.3945
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "lat": 52.5134,
+   "lng": 13.3927,
+   "chapters": [
+    {
+     "id": "gendarm",
+     "lat": 52.5138,
+     "lng": 13.3927
+    },
+    {
+     "id": "dom",
+     "lat": 52.5128,
+     "lng": 13.3928
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "lat": 52.5075,
+   "lng": 13.3905,
+   "chapters": [
+    {
+     "id": "charlie",
+     "lat": 52.5075,
+     "lng": 13.3905
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "lat": 52.5067,
+   "lng": 13.3832,
+   "chapters": [
+    {
+     "id": "topo",
+     "lat": 52.5067,
+     "lng": 13.3832
+    }
+   ]
+  }
+ ],
+ "arrive": {
+  "tower": "alex_tower",
+  "rathaus": "tower_rathaus",
+  "lustgarten": "rathaus_lustgarten",
+  "forum": "lustgarten_forum",
+  "bebel": "forum_bebel",
+  "hedwig": "bebel_hedwig",
+  "gendarm": "hedwig_gendarm",
+  "dom": "gendarm_dom",
+  "charlie": "dom_charlie",
+  "topo": "charlie_topo"
+ },
+ "hints": {
+  "a1": {
+   "leg": "alex_tower",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "b1": {
+   "leg": "tower_rathaus",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "b2": {
+   "leg": "tower_rathaus",
+   "at": 165,
+   "radius": 30,
+   "depart": false
+  },
+  "r1": {
+   "leg": "rathaus_lustgarten",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "r2": {
+   "leg": "rathaus_lustgarten",
+   "at": 268,
+   "radius": 35,
+   "depart": false
+  },
+  "r3": {
+   "leg": "rathaus_lustgarten",
+   "at": 443,
+   "radius": 30,
+   "depart": false
+  },
+  "h1": {
+   "leg": "lustgarten_forum",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "u1": {
+   "leg": "forum_bebel",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "u2": {
+   "leg": "forum_bebel",
+   "at": 65,
+   "radius": 28,
+   "depart": false
+  },
+  "u3": {
+   "leg": "forum_bebel",
+   "at": 175,
+   "radius": 30,
+   "depart": false
+  },
+  "u4": {
+   "leg": "forum_bebel",
+   "at": 310,
+   "radius": 30,
+   "depart": false
+  },
+  "v1": {
+   "leg": "bebel_hedwig",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "g1": {
+   "leg": "hedwig_gendarm",
+   "at": 5,
+   "radius": 35,
+   "depart": true
+  },
+  "g2": {
+   "leg": "hedwig_gendarm",
+   "at": 72,
+   "radius": 28,
+   "depart": false
+  },
+  "g3": {
+   "leg": "hedwig_gendarm",
+   "at": 190,
+   "radius": 28,
+   "depart": false
+  },
+  "g4": {
+   "leg": "hedwig_gendarm",
+   "at": 285,
+   "radius": 30,
+   "depart": false
+  },
+  "g5": {
+   "leg": "gendarm_dom",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "c1": {
+   "leg": "dom_charlie",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "c2": {
+   "leg": "dom_charlie",
+   "at": 265,
+   "radius": 35,
+   "depart": false
+  },
+  "c3": {
+   "leg": "dom_charlie",
+   "at": 470,
+   "radius": 35,
+   "depart": false
+  },
+  "c4": {
+   "leg": "dom_charlie",
+   "at": -200,
+   "radius": 35,
+   "depart": false
+  },
+  "t1": {
+   "leg": "charlie_topo",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "t2": {
+   "leg": "charlie_topo",
+   "at": 370,
+   "radius": 35,
+   "depart": false
+  },
+  "f1": {
+   "leg": "topo_finish",
+   "at": 0,
+   "radius": 35,
+   "depart": true
+  },
+  "f2": {
+   "leg": "topo_finish",
+   "at": 200,
+   "radius": 35,
+   "depart": false
+  },
+  "f3": {
+   "leg": "topo_finish",
+   "at": 405,
+   "radius": 35,
+   "depart": false
+  },
+  "f4": {
+   "leg": "topo_finish",
+   "at": -90,
+   "radius": 35,
+   "depart": false
+  }
+ },
+ "order": [
+  "alex",
+  "a1",
+  "tower",
+  "b1",
+  "b2",
+  "rathaus",
+  "r1",
+  "r2",
+  "r3",
+  "lustgarten",
+  "h1",
+  "forum",
+  "u1",
+  "u2",
+  "u3",
+  "u4",
+  "bebel",
+  "v1",
+  "hedwig",
+  "g1",
+  "g2",
+  "g3",
+  "g4",
+  "gendarm",
+  "g5",
+  "dom",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "charlie",
+  "t1",
+  "t2",
+  "topo",
+  "f1",
+  "f2",
+  "f3",
+  "f4"
+ ],
+ "stories": {
+  "alex_tower": [
+   "s_alex_tower_01",
+   "s_alex_tower_02",
+   "s_alex_tower_03",
+   "s_alex_tower_04",
+   "s_alex_tower_05",
+   "s_alex_tower_06",
+   "s_alex_tower_07",
+   "s_alex_tower_08"
+  ],
+  "tower_rathaus": [
+   "s_tower_rathaus_01",
+   "s_tower_rathaus_02",
+   "s_tower_rathaus_03",
+   "s_tower_rathaus_04",
+   "s_tower_rathaus_05",
+   "s_tower_rathaus_06",
+   "s_tower_rathaus_07",
+   "s_tower_rathaus_08"
+  ],
+  "rathaus_lustgarten": [
+   "s_rathaus_lustgarten_01",
+   "s_rathaus_lustgarten_02",
+   "s_rathaus_lustgarten_03",
+   "s_rathaus_lustgarten_04",
+   "s_rathaus_lustgarten_05",
+   "s_rathaus_lustgarten_06",
+   "s_rathaus_lustgarten_07",
+   "s_rathaus_lustgarten_08",
+   "s_rathaus_lustgarten_09",
+   "s_rathaus_lustgarten_10",
+   "s_rathaus_lustgarten_11",
+   "s_rathaus_lustgarten_12",
+   "s_rathaus_lustgarten_13",
+   "s_rathaus_lustgarten_14",
+   "s_rathaus_lustgarten_15",
+   "s_rathaus_lustgarten_16",
+   "s_rathaus_lustgarten_17",
+   "s_rathaus_lustgarten_18"
+  ],
+  "lustgarten_forum": [
+   "s_lustgarten_forum_01",
+   "s_lustgarten_forum_02",
+   "s_lustgarten_forum_03",
+   "s_lustgarten_forum_04",
+   "s_lustgarten_forum_05",
+   "s_lustgarten_forum_06",
+   "s_lustgarten_forum_07"
+  ],
+  "forum_bebel": [
+   "s_forum_bebel_01",
+   "s_forum_bebel_02",
+   "s_forum_bebel_03",
+   "s_forum_bebel_04",
+   "s_forum_bebel_05",
+   "s_forum_bebel_06",
+   "s_forum_bebel_07",
+   "s_forum_bebel_08",
+   "s_forum_bebel_09",
+   "s_forum_bebel_10",
+   "s_forum_bebel_11",
+   "s_forum_bebel_12",
+   "s_forum_bebel_13"
+  ],
+  "bebel_hedwig": [
+   "s_bebel_hedwig_01",
+   "s_bebel_hedwig_02",
+   "s_bebel_hedwig_03",
+   "s_bebel_hedwig_04",
+   "s_bebel_hedwig_05"
+  ],
+  "hedwig_gendarm": [
+   "s_hedwig_gendarm_01",
+   "s_hedwig_gendarm_02",
+   "s_hedwig_gendarm_03",
+   "s_hedwig_gendarm_04",
+   "s_hedwig_gendarm_05",
+   "s_hedwig_gendarm_06",
+   "s_hedwig_gendarm_07",
+   "s_hedwig_gendarm_08"
+  ],
+  "gendarm_dom": [
+   "s_gendarm_dom_01",
+   "s_gendarm_dom_02"
+  ],
+  "dom_charlie": [
+   "s_dom_charlie_01",
+   "s_dom_charlie_02",
+   "s_dom_charlie_03",
+   "s_dom_charlie_04",
+   "s_dom_charlie_05",
+   "s_dom_charlie_06",
+   "s_dom_charlie_07",
+   "s_dom_charlie_08",
+   "s_dom_charlie_09",
+   "s_dom_charlie_10",
+   "s_dom_charlie_11",
+   "s_dom_charlie_12",
+   "s_dom_charlie_13",
+   "s_dom_charlie_14",
+   "s_dom_charlie_15",
+   "s_dom_charlie_16",
+   "s_dom_charlie_17",
+   "s_dom_charlie_18",
+   "s_dom_charlie_19",
+   "s_dom_charlie_20"
+  ],
+  "charlie_topo": [
+   "s_charlie_topo_01",
+   "s_charlie_topo_02",
+   "s_charlie_topo_03",
+   "s_charlie_topo_04",
+   "s_charlie_topo_05",
+   "s_charlie_topo_06",
+   "s_charlie_topo_07",
+   "s_charlie_topo_08",
+   "s_charlie_topo_09",
+   "s_charlie_topo_10",
+   "s_charlie_topo_11",
+   "s_charlie_topo_12",
+   "s_charlie_topo_13",
+   "s_charlie_topo_14",
+   "s_charlie_topo_15",
+   "s_charlie_topo_16",
+   "s_charlie_topo_17",
+   "s_charlie_topo_18"
+  ],
+  "topo_finish": [
+   "s_topo_finish_01",
+   "s_topo_finish_02",
+   "s_topo_finish_03",
+   "s_topo_finish_04",
+   "s_topo_finish_05",
+   "s_topo_finish_06",
+   "s_topo_finish_07",
+   "s_topo_finish_08",
+   "s_topo_finish_09",
+   "s_topo_finish_10",
+   "s_topo_finish_11",
+   "s_topo_finish_12",
+   "s_topo_finish_13",
+   "s_topo_finish_14",
+   "s_topo_finish_15",
+   "s_topo_finish_16",
+   "s_topo_finish_17",
+   "s_topo_finish_18",
+   "s_topo_finish_19",
+   "s_topo_finish_20"
+  ]
+ },
+ "finish": {
+  "badge": "U2"
+ }
+}

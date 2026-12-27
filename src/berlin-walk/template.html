@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4412b">
+<title>Berlin Walk</title>
+<style>
+__LEAFLET_CSS__
+</style>
+<style>
+:root{
+  --bg:#f6f2ea; --card:#fffdf8; --ink:#1d1b18; --muted:#6b655c; --line:#e4ddd0;
+  --accent:#b4412b; --teal:#2f5d62; --teal-soft:#e3eeee; --warn:#8a5a00; --warn-bg:#fbf0d6;
+  --peek:0px; --sheet-h:84dvh;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16140f; --card:#1f1c16; --ink:#f1ece2; --muted:#a39b8d; --line:#38332a;
+    --accent:#e0644b; --teal:#7fb5ba; --teal-soft:#22302f; --warn:#f0c870; --warn-bg:#33290f;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+#map{position:fixed;left:0;right:0;top:0;bottom:var(--peek);background:#e8e4da}
+.leaflet-container{font:inherit;background:#e8e4da}
+.titlepill{position:fixed;z-index:800;left:10px;top:calc(env(safe-area-inset-top) + 10px);background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:14px;padding:7px 12px;box-shadow:0 2px 10px rgba(0,0,0,.2);pointer-events:none}
+.titlepill{max-width:calc(100vw - 76px)}
+.titlepill b{display:block;font:700 16px/1.1 "Iowan Old Style",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titlepill span{font-size:11.5px;color:var(--muted)}
+.mapbtns{position:fixed;z-index:800;right:10px;top:calc(env(safe-area-inset-top) + 10px);display:flex;flex-direction:column;gap:8px}
+.mapbtns button{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:21px;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;padding:0}
+.mapbtns button:active{transform:scale(.95)}
+.mapbtns button.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.mapbtns button.dim{background:var(--card);color:#1a73e8}
+#mapnote{position:fixed;z-index:850;left:10px;right:66px;top:calc(env(safe-area-inset-top) + 114px);background:var(--warn-bg);color:var(--warn);
+  border-radius:10px;padding:8px 10px;font-size:13px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+/* маркеры */
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--accent);color:#fff;
+  display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .15s}
+.pin b{transform:rotate(45deg);font:700 15px/1 -apple-system,Segoe UI,Roboto,sans-serif}
+.pin.active{background:#1d1b18;transform:rotate(-45deg) scale(1.18)}
+.pin.fin{background:var(--teal)}
+.sub{width:18px;height:18px;border-radius:50%;background:var(--teal);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.sub.active{background:#1d1b18}
+.me-wrap{position:relative;width:90px;height:90px}
+.me-wrap .cone{position:absolute;inset:0;clip-path:polygon(50% 50%,14% 0%,86% 0%);display:none;
+  background:radial-gradient(circle at 50% 50%,rgba(26,115,232,.8) 0%,rgba(26,115,232,0) 72%)}
+.me-wrap .dot{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#1a73e8;
+  border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.3),0 1px 6px rgba(0,0,0,.5)}
+/* попапы */
+.leaflet-popup-content-wrapper{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.leaflet-popup-tip{background:var(--card)}
+.leaflet-popup-content{margin:12px 14px;width:min(270px,70vw)!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted);font-size:22px;padding:6px 8px 0 0}
+.pop h4{margin:0 22px 2px 0;font:700 17px/1.2 "Iowan Old Style",Georgia,serif}
+.pop .tm{font-size:12px;color:var(--accent);font-weight:600}
+.pop .sb{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.pop a.btn{margin-top:8px}
+/* шторка */
+#sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet-h);z-index:1000;background:var(--bg);border-radius:20px 20px 0 0;
+  box-shadow:0 -4px 22px rgba(0,0,0,.28);display:flex;flex-direction:column;
+  transform:translateY(100%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+#sheet.open{transform:translateY(0);visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#sheet.drag{transition:none}
+#shHead{flex:none;padding-bottom:env(safe-area-inset-bottom)}
+#grab{height:26px;display:grid;place-items:center;cursor:pointer;touch-action:none}
+#grab span{width:42px;height:5px;border-radius:3px;background:var(--line)}
+#shBody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 40px;-webkit-overflow-scrolling:touch}
+/* плеер */
+#pl{display:none;padding:0 14px 6px}
+body.playing #pl{display:block}
+.pl-top{display:flex;align-items:center;gap:8px}
+.pl-top .play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
+.pl-txt{flex:1;min-width:0}
+.pl-txt .nm{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-txt .sn{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;width:38px;height:38px;border-radius:10px;cursor:pointer;padding:0}
+.ib:active{background:var(--teal-soft)}
+.seek,#bBack,#bFwd,.ch .d{display:none!important}
+.seek{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek input{flex:1;accent-color:var(--accent);height:22px;margin:0}
+.pl-more{display:none;justify-content:space-between;margin-top:2px}
+#sheet.open .pl-more{display:flex}
+.pl-more button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;cursor:pointer}
+.pl-more button.on{color:var(--accent)}
+/* маленькие кнопки слева сверху: список и пауза */
+.sidebtns{position:fixed;z-index:1100;left:10px;top:calc(env(safe-area-inset-top) + 62px);display:flex;gap:8px}
+.sidebtns button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;
+  box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;padding:0}
+.sidebtns button:active{transform:scale(.95)}
+#bPause{display:none}
+
+/* чипы */
+#chips{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 8px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:6px 12px 6px 6px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px}
+.chip.alt i{background:var(--teal)}
+.chip:active{background:var(--teal-soft)}
+/* карточки списка */
+h2.sec{font:700 12px/1 -apple-system,Segoe UI,Roboto,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:6px 4px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.card.flash{animation:flash 1.2s}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.head{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.badge{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.badge.alt{background:var(--teal)}
+.head h3{margin:0;font:700 19px/1.2 "Iowan Old Style",Georgia,serif}
+.time{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:2px}
+.subt{font-size:14px;color:var(--muted);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font-weight:600}
+.note{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13.5px}
+.info{margin:10px 0 0;font-size:14.5px}
+.info li{margin:3px 0}
+.info ul{margin:0;padding-left:18px}
+.chs{margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
+.pop .chs{margin:8px 0 0}
+.ch{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer;position:relative;overflow:hidden}
+.ch:active{background:var(--teal-soft)}
+.ch .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px}
+.ch .t{flex:1;font-size:14.5px;font-weight:600;line-height:1.25}
+.ch .d{flex:none;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ch .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
+.ch.cur{border-color:var(--teal);background:var(--teal-soft)}
+.ch.cur .ic{background:var(--accent)}
+.ch.walk{border-style:dashed;margin-left:18px;width:calc(100% - 18px)}
+.ch.walk .ic{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.ch.walk.cur .ic{background:var(--accent);border-color:var(--accent);color:#fff}
+.ch.walk .t{font-weight:500}
+/* что сейчас звучит: всегда на виду поверх карты */
+:root{--story:#7a4fa0} @media (prefers-color-scheme:dark){:root{--story:#c9a5ea}}
+#now{display:none;align-self:stretch;position:relative;overflow:hidden;background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-left:5px solid var(--muted);border-radius:14px;padding:9px 10px 11px;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+#now.show{display:block}
+#now.k-stop{border-left-color:var(--accent)} #now.k-hint{border-left-color:var(--teal)} #now.k-story{border-left-color:var(--story)}
+.now-top{display:flex;gap:10px;align-items:center}
+#nPlay{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;padding:0}
+.now-txt{flex:1;min-width:0;cursor:pointer}
+.now-k{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:11px;line-height:1.25;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;cursor:pointer}
+#now.k-stop #nKind{color:var(--accent)} #now.k-hint #nKind{color:var(--teal)} #now.k-story #nKind{color:var(--story)}
+#nKind{min-width:0;overflow-wrap:anywhere}
+#nLeft{flex:none;font-variant-numeric:tabular-nums;letter-spacing:0}
+#nTitle{font-weight:700;font-size:15.5px;line-height:1.2;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nWhere{font-size:12.5px;line-height:1.3;color:var(--muted);margin-top:6px;cursor:pointer}
+@media (max-width:359px){ #nPlay{width:38px;height:38px;font-size:14px} .now-top{gap:8px} #nSkip{width:32px} }
+#nWhere:empty{display:none}
+#tNext{display:none;font-size:12.5px;line-height:1.3;color:var(--muted);margin-top:3px}
+@media (max-height:480px){ #nWhere{display:none} #nTitle{-webkit-line-clamp:1} #nNext{margin-top:6px;padding-top:4px} }
+#nNext{display:none;font-size:12.5px;line-height:1.3;color:var(--muted);border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+#nNext b{color:var(--ink);font-weight:600}
+#nBar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
+.pulse{animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.25}}
+/* рассказы в списке */
+details.st{margin:2px 0 2px 18px;border:1px dashed var(--line);border-radius:12px;padding:0 8px}
+details.st summary{cursor:pointer;padding:9px 2px;font-size:13.5px;font-weight:600;color:var(--story);list-style-position:inside}
+details.st summary span{color:var(--muted);font-weight:500}
+details.st p{margin:0 2px 8px;font-size:12.5px;color:var(--muted)}
+details.st .chs{margin:0 0 8px}
+.ch.story .ic{background:transparent;color:var(--story);border:2px solid var(--story)}
+.ch.story.cur .ic{background:var(--story);border-color:var(--story);color:#fff}
+.ch.story .t{font-weight:500}
+.ch.heard .t::after{content:" ✓";color:var(--teal);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 4px 12px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.linkbtn{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;padding:0;cursor:pointer}
+#tourbar{position:fixed;z-index:900;left:10px;right:66px;max-width:420px;bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#tourcard{display:none;align-self:stretch;background:var(--card);color:var(--ink);border:2px solid var(--accent);border-radius:14px;padding:10px 12px;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+#tourhint{font-size:15px;font-weight:700;line-height:1.3}
+#bGo{display:none;width:100%;margin-top:8px;border:0;border-radius:10px;padding:11px;background:var(--accent);color:#fff;font:700 16px/1 inherit;cursor:pointer}
+#bGuide{border:0;border-radius:999px;padding:12px 18px;background:var(--accent);color:#fff;font:inherit;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.35);cursor:pointer}
+#bGuide.on{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 12px;font-size:13px}
+.credit{margin:6px 6px 0;font-size:12.5px;color:var(--muted)}
+.credit a{color:inherit}
+.row{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);
+  text-decoration:none;font-size:14px;font-weight:600;background:transparent}
+a.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.next{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.foot{margin:18px 6px 8px;font-size:12.5px;color:var(--muted)}
+.foot p{margin:6px 0}
+@media (min-width:760px){
+  #sheet{left:50%;right:auto;width:560px;margin-left:-280px}
+}
+/* стартовый экран: выбор экскурсии */
+#picker{display:none;position:fixed;z-index:3000;left:0;right:0;top:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);
+  padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+body.pick #picker{display:block}
+.pk-in{max-width:560px;margin:0 auto}
+#picker h1{font:700 28px/1.1 "Iowan Old Style",Georgia,serif;margin:0 0 4px}
+.pk-sub{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+a.pk-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);
+  border-radius:16px;padding:14px 14px 13px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+a.pk-card:active{transform:scale(.99)}
+.pk-card h2{font:700 19px/1.2 "Iowan Old Style",Georgia,serif;margin:0 0 5px;display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.pk-lang{flex:none;font:700 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 5px}
+.pk-theme{margin:0 0 9px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.pk-meta{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.pk-start{font-size:13px;color:var(--muted);margin-top:3px}
+.pk-go{display:inline-block;margin-top:11px;background:var(--accent);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+#pkMsg{color:var(--muted);font-size:14px}
+.tours-link{margin:2px 6px 10px;font-size:14px;font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="picker"><div class="pk-in"><h1>Berlin Walk</h1><p class="pk-sub" id="pkSub"></p><div id="pkList"></div><p id="pkMsg"></p></div></div>
+<div id="map"></div>
+<div class="titlepill"><b id="ttl"></b><span id="meta"></span></div>
+<div class="mapbtns">
+  <button id="bFit" data-ta="fit">⤢</button>
+  <button id="bLoc" data-ta="loc">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>
+  </button>
+</div>
+<div class="sidebtns">
+  <button id="bMenu" type="button" data-ta="menu" aria-expanded="false">☰</button>
+  <button id="bPause" type="button" data-ta="pause">❚❚</button>
+</div>
+<div id="mapnote"></div>
+<div id="tourbar">
+  <div id="now" aria-live="polite">
+    <div class="now-k" id="nK"><span id="nKind"></span><span id="nLeft"></span></div>
+    <div class="now-top">
+      <button id="nPlay" type="button" data-ta="pause">❚❚</button>
+      <div class="now-txt" id="nTxt" role="button" tabindex="0" data-ta="showPlace">
+        <div id="nTitle"></div>
+      </div>
+      <button class="ib" id="nSkip" type="button" data-ta="skip">⏭</button>
+    </div>
+    <div id="nWhere"></div>
+    <div id="nNext"></div>
+    <div id="nBar"></div>
+  </div>
+  <div id="tourcard"><div id="tourhint"></div><div id="tNext"></div><div id="dl" style="font-size:13px;opacity:.75;margin-top:2px"></div><button id="bGo" type="button" data-t="go"></button></div>
+  <button id="bGuide" type="button" aria-pressed="false" data-t="start"></button>
+</div>
+
+<div id="sheet">
+  <div id="shHead">
+    <div id="grab"><span></span></div>
+    <div id="pl">
+      <div class="pl-top">
+        <button id="bPlay" class="play" data-ta="playPause">▶</button>
+        <div class="pl-txt"><div class="nm" id="pName">—</div><div class="sn" id="pSub"></div></div>
+        <button class="ib" id="bPrev" data-ta="prev">⏮</button>
+        <button class="ib" id="bNext" data-ta="next">⏭</button>
+        <button class="ib" id="bClose" data-ta="close">✕</button>
+      </div>
+      <div class="seek"><span id="pCur">0:00</span><input id="pSeek" type="range" min="0" max="1000" value="0" data-ta="seek"><span id="pDur">0:00</span></div>
+      <div class="pl-more">
+        <button id="bBack" data-t="back15"></button><button id="bFwd" data-t="fwd15"></button><button id="bSpeed">1×</button><button id="bAuto" class="on" data-t="auto"></button>
+      </div>
+    </div>
+    <div id="chips"></div>
+  </div>
+  <div id="shBody">
+    <p class="tours-link"><a id="aTours" class="linkbtn" href="?" data-t="allTours"></a></p>
+    <h2 class="sec" data-t="secStops"></h2>
+    <div class="legend"><span><i style="background:var(--accent)"></i><span data-t="lgStop"></span></span><span><i style="background:var(--teal)"></i><span data-t="lgHint"></span></span><span><i style="background:var(--story)"></i><span data-t="lgStory"></span></span><span data-t="lgHeard"></span></div>
+    <div id="list"></div>
+    <div class="foot">
+      <p data-t="foot1"></p>
+      <p><button class="linkbtn" id="bReset" type="button" data-t="reset"></button><span data-t="resetNote"></span></p>
+    </div>
+  </div>
+</div>
+<audio id="aud" preload="auto"></audio>
+
+<script>
+__LEAFLET_JS__
+</script>
+<script>
+window.TOURS = __TOURS__;
+</script>
+<script>
+(function(){
+"use strict";
+var $ = function(s){return document.querySelector(s)};
+function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e}
+function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+
+/* ---------- строки интерфейса: язык интерфейса равен языку экскурсии ---------- */
+function plural(n,a,b,c){ var m=n%100, k=n%10; return (m>10&&m<20)?c:(k===1?a:(k>=2&&k<=4?b:c)) }
+var STR={
+ru:{
+  app:"Берлин пешком", choose:"Выберите экскурсию", open:"Открыть ➜", allTours:"← Все экскурсии",
+  cardMeta:function(min,km,n){ return min+" мин · "+String(km).replace(".",",")+" км · "+n+" "+plural(n,"остановка","остановки","остановок") },
+  cardStart:function(s){ return "Старт: "+s },
+  loadFail:"Не удалось загрузить экскурсию. Проверьте связь и обновите страницу.",
+  intro:"Вступление", introSub:function(m){ return "Около "+m+" мин. Послушайте до старта." }, finish:"Финиш",
+  meta:function(n,km){ return n+" "+plural(n,"точка","точки","точек")+" · около "+Math.round(km)+" км пешком" },
+  noTiles:"Нет интернета: подложка не загрузилась, но точки и маршрут на месте.",
+  storiesHdr:"Рассказы в пути:", toPlace:function(p){ return "к «"+p+"»" },
+  storiesNote:"Не привязаны к точкам на карте. Гид включает их по очереди в паузах, пока вы идёте по этому участку.",
+  walkHere:"Пешком сюда",
+  compassDenied:"Доступ к компасу отклонён: направление будет видно только в движении.",
+  noGeo:"Браузер не даёт доступ к геопозиции.", gpsLost:"Сигнал GPS пропал, жду…",
+  geoFail:"Не удалось определить место. Разрешите геолокацию для сайта в настройках браузера.",
+  wakeFail:"Не удалось удержать экран включённым. Отключите автоблокировку на время прогулки.",
+  start:"▶ Начать экскурсию", stop:"■ Остановить гида",
+  locating:"Определяю, где вы… Держите эту страницу открытой.", pressGo:"Когда будете готовы идти, нажмите кнопку.",
+  nextPaused:function(t){ return "Дальше: "+t+". Нажмите ▶, когда будете готовы." }, nextNote:function(t){ return "Дальше: "+t },
+  storySub:function(n,of,p){ return "Рассказ в пути · "+n+" из "+of+" · к «"+p+"»" }, storyAlbum:"Рассказ в пути",
+  waitGps:"Жду точный сигнал GPS… Можно выбрать запись из списка вручную.",
+  farAway:"Вы далеко от маршрута. Подойдите к красной линии на карте или выберите запись в списке.",
+  offRoute:"Вы отошли от маршрута. Вернитесь к красной линии на карте.",
+  loaded:function(a,b){ return "Загружено записей: "+a+" из "+b }, noNet:function(a,b){ return "Нет связи, докачаю позже. Загружено "+a+" из "+b },
+  storyCount:function(n,h){ return "· "+n+(h?" · прослушано "+h:"") },
+  whereIntro:"Вступление: слушайте по дороге к старту.",
+  whereStory:function(p){ return "Не привязан к точке: звучит, пока вы идёте к «"+p+"»." },
+  whereHere:"Про место, где вы сейчас.",
+  whereAhead:function(m){ return "Про место впереди: около "+m+" м по маршруту." },
+  whereBehind:function(m){ return "Про место позади: около "+m+" м назад по маршруту." },
+  whereDist:function(m){ return "До этого места около "+m+" м по прямой." },
+  whereTap:"Нажмите, чтобы увидеть это место на карте.",
+  lq:"«", rq:"»",
+  nextAfter:function(q){ return "Дальше: "+q+", сразу после этой записи" }, nextEnd:"Дальше: финиш маршрута, записей больше нет",
+  nextGo:function(q){ return "Дальше: "+q+", по кнопке «Идём дальше»" },
+  nextIn:function(q,m){ return "Дальше: "+q+", примерно через "+m+" м" }, nextSoon:function(q){ return "Дальше: "+q+", вот-вот" },
+  nextWait:function(t){ return "Дальше: «"+t+"»" },
+  kindStory:function(n,of){ return "Рассказ · "+n+" из "+of }, kindHint:"Подсказка в пути", kindStop:function(n,s){ return "Остановка "+n+" · "+s },
+  silence:"Сейчас тишина", sLocating:"Определяю, где вы на маршруте", sWaitGo:"Гид ждёт кнопку «Идём дальше»", sPause:"Пауза между записями",
+  sStories:"Рассказы в пути включаются сами, пока вы идёте по маршруту.", resetDone:"Отметки сброшены.",
+  fit:"Весь маршрут", loc:"Где я", menu:"Список записей", pause:"Пауза или продолжить",
+  showPlace:"Показать на карте, к какому месту относится запись", skip:"Пропустить запись", go:"Идём дальше ➜",
+  playPause:"Играть или пауза", prev:"Предыдущая глава", next:"Следующая глава", close:"Закрыть плеер", seek:"Перемотка",
+  back15:"−15 с", fwd15:"+15 с", auto:"Авто ➜", secStops:"Точки маршрута",
+  lgStop:"глава на остановке", lgHint:"подсказка в пути", lgStory:"рассказ в пути", lgHeard:"✓ прослушано",
+  foot1:"Подложка карты: © OpenStreetMap contributors. Линия маршрута приблизительная.",
+  reset:"Сбросить отметки «прослушано»", resetNote:" (рассказы в пути снова пойдут с первого)."
+},
+en:{
+  app:"Berlin on foot", choose:"Choose a tour", open:"Open ➜", allTours:"← All tours",
+  cardMeta:function(min,km,n){ return min+" min · "+km+" km · "+n+(n===1?" stop":" stops") },
+  cardStart:function(s){ return "Start: "+s },
+  loadFail:"Could not load the tour. Check your connection and reload the page.",
+  intro:"Intro", introSub:function(m){ return "About "+m+" min. Listen before you set off." }, finish:"Finish",
+  meta:function(n,km){ return n+(n===1?" stop":" stops")+" · about "+(km<10?Math.round(km*10)/10:Math.round(km))+" km on foot" },
+  noTiles:"No connection: the map background did not load, but the stops and the route are here.",
+  storiesHdr:"Stories on the way:", toPlace:function(p){ return "to “"+p+"”" },
+  storiesNote:"Not tied to points on the map. The guide plays them one by one in the quiet stretches while you walk this part.",
+  walkHere:"Walk here",
+  compassDenied:"Compass access was denied: your direction will show only while you move.",
+  noGeo:"The browser does not give access to your location.", gpsLost:"GPS signal lost, waiting…",
+  geoFail:"Could not find your location. Allow location access for this site in the browser settings.",
+  wakeFail:"Could not keep the screen on. Turn off auto-lock for the walk.",
+  start:"▶ Start the tour", stop:"■ Stop the guide",
+  locating:"Finding where you are… Keep this page open.", pressGo:"When you are ready to walk on, press the button.",
+  nextPaused:function(t){ return "Next: "+t+". Press ▶ when you are ready." }, nextNote:function(t){ return "Next: "+t },
+  storySub:function(n,of,p){ return "Story on the way · "+n+" of "+of+" · to “"+p+"”" }, storyAlbum:"Story on the way",
+  waitGps:"Waiting for an accurate GPS signal… You can pick a recording from the list.",
+  farAway:"You are far from the route. Walk to the red line on the map or pick a recording from the list.",
+  offRoute:"You have left the route. Go back to the red line on the map.",
+  loaded:function(a,b){ return "Recordings loaded: "+a+" of "+b }, noNet:function(a,b){ return "No connection, will finish later. Loaded "+a+" of "+b },
+  storyCount:function(n,h){ return "· "+n+(h?" · heard "+h:"") },
+  whereIntro:"Intro: listen before you start.",
+  whereStory:function(p){ return "Not tied to a spot: plays while you walk to “"+p+"”." },
+  whereHere:"About the place where you are.",
+  whereAhead:function(m){ return "About a place ahead: about "+m+" m along the route." },
+  whereBehind:function(m){ return "About a place behind you: about "+m+" m back along the route." },
+  whereDist:function(m){ return "This place is about "+m+" m away in a straight line." },
+  whereTap:"Tap to see this place on the map.",
+  lq:"“", rq:"”",
+  nextAfter:function(q){ return "Next: "+q+", right after this recording" }, nextEnd:"Next: the end of the route, no more recordings",
+  nextGo:function(q){ return "Next: "+q+", when you press “Let’s move on”" },
+  nextIn:function(q,m){ return "Next: "+q+", in about "+m+" m" }, nextSoon:function(q){ return "Next: "+q+", any moment now" },
+  nextWait:function(t){ return "Next: “"+t+"”" },
+  kindStory:function(n,of){ return "Story · "+n+" of "+of }, kindHint:"Hint on the way", kindStop:function(n,s){ return "Stop "+n+" · "+s },
+  silence:"Quiet for now", sLocating:"Finding you on the route", sWaitGo:"The guide is waiting for “Let’s move on”", sPause:"A pause between recordings",
+  sStories:"Stories start by themselves while you walk along the route.", resetDone:"Marks cleared.",
+  fit:"Whole route", loc:"Where am I", menu:"List of recordings", pause:"Pause or resume",
+  showPlace:"Show on the map which place this recording is about", skip:"Skip this recording", go:"Let’s move on ➜",
+  playPause:"Play or pause", prev:"Previous chapter", next:"Next chapter", close:"Close the player", seek:"Seek",
+  back15:"−15 s", fwd15:"+15 s", auto:"Auto ➜", secStops:"Stops on the route",
+  lgStop:"chapter at a stop", lgHint:"hint on the way", lgStory:"story on the way", lgHeard:"✓ heard",
+  foot1:"Map background: © OpenStreetMap contributors. The route line is approximate.",
+  reset:"Clear the “heard” marks", resetNote:" (stories on the way will start again from the first)."
+}};
+
+/* ---------- стартовый экран: в странице нет материалов, экскурсия подгружается после выбора ---------- */
+var TOURS=window.TOURS||[], Q={};
+location.search.replace(/[?&]([^=&]+)=([^&]*)/g,function(_,k,v){ try{ Q[k]=decodeURIComponent(v) }catch(e){} });
+function tourUrl(t){ return location.pathname+"?tour="+encodeURIComponent(t.id)+"&lang="+encodeURIComponent(t.lang) }
+function showPicker(msg){
+  var seen={}, subs=[], box=$("#pkList"); box.innerHTML="";
+  TOURS.forEach(function(t){
+    var S=STR[t.lang]||STR.en; if(!seen[t.lang]){ seen[t.lang]=1; subs.push(S.choose) }
+    var a=el("a","pk-card"); a.href=tourUrl(t); a.lang=t.lang;
+    a.innerHTML='<h2><span></span><i class="pk-lang"></i></h2><p class="pk-theme"></p><div class="pk-meta"></div><div class="pk-start"></div><span class="pk-go"></span>';
+    a.querySelector("h2 span").textContent=t.title; a.querySelector(".pk-lang").textContent=t.lang.toUpperCase();
+    a.querySelector(".pk-theme").textContent=t.theme; a.querySelector(".pk-meta").textContent=S.cardMeta(t.min,t.km,t.stops);
+    a.querySelector(".pk-start").textContent=t.start?S.cardStart(t.start):""; a.querySelector(".pk-go").textContent=S.open;
+    box.appendChild(a);
+  });
+  $("#pkSub").textContent=subs.join(" · "); $("#pkMsg").textContent=msg||"";
+  document.body.classList.add("pick");
+}
+function loadTour(t){
+  var S=STR[t.lang]||STR.en, s=document.createElement("script");
+  s.src=t.file;
+  s.onload=function(){ if(window.BW_TOUR && window.BW_TOUR.id===t.id) startTour(window.BW_TOUR); else showPicker(S.loadFail) };
+  s.onerror=function(){ showPicker(S.loadFail) };
+  document.head.appendChild(s);
+}
+
+function startTour(TOUR){
+var DATA=TOUR.data, T=STR[TOUR.lang]||STR.en;
+window.AUDIO=TOUR.audio;
+document.documentElement.lang=TOUR.lang; document.title=DATA.title+" · "+T.app;
+document.querySelectorAll("[data-t]").forEach(function(e){ e.textContent=T[e.dataset.t] });
+document.querySelectorAll("[data-ta]").forEach(function(e){ e.setAttribute("aria-label",T[e.dataset.ta]); e.title=T[e.dataset.ta] });
+$("#aTours").href=location.pathname; $("#ttl").textContent=DATA.title;
+
+/* ---------- главы ---------- */
+var chapters=[];
+chapters.push({id:DATA.intro.id,title:DATA.intro.title,sub:T.intro,dur:DATA.intro.dur,stop:0});
+DATA.stops.forEach(function(s){ s.chapters.forEach(function(c){ chapters.push({id:c.id,title:c.title,sub:s.n+". "+s.title,lat:c.lat,lng:c.lng,dur:c.dur,stop:s.n,walk:!!c.walk,radius:c.radius||40,depart:!!c.depart,hint:c.hint,leg:c.leg,s:c.s}); }); });
+function chIndex(id){for(var i=0;i<chapters.length;i++) if(chapters[i].id===id) return i; return -1}
+var totalSec=chapters.reduce(function(a,c){return a+c.dur},0);
+// рассказы в пути: не привязаны к точке, у каждого свой участок
+var STORY={}, storyTotal=0;
+Object.keys(DATA.stories).forEach(function(leg){ var a=DATA.stories[leg]; a.forEach(function(s,i){ storyTotal++; STORY[s.id]={id:s.id,title:s.title,dur:s.dur,leg:leg,n:i+1,of:a.length} }) });
+function legTarget(leg){ for(var i=1;i<chapters.length;i++) if(chapters[i].leg===leg && !chapters[i].walk) return chapters[i].title; return DATA.finish.name }
+// что уже прослушано: помним и после перезагрузки страницы
+var heard={}, played={};
+// у каждой экскурсии свои отметки; у русского маршрута ключ прежний, старые отметки остаются
+var HKEY=DATA.heardKey;
+try{ var _m=JSON.parse(localStorage.getItem(HKEY)||"{}"); heard=_m.h||{}; played=_m.p||{} }catch(e){}
+function saveHeard(){ try{ localStorage.setItem(HKEY,JSON.stringify({h:heard,p:played})) }catch(e){} }
+$("#meta").textContent = T.meta(DATA.stops.length,DATA.km);
+
+/* ---------- карта ---------- */
+var map=L.map("map",{zoomControl:true,attributionControl:true,tap:true,zoomSnap:0.5}).setView([52.5150,13.3990],15);
+map.attributionControl.setPrefix("");
+map.zoomControl.setPosition("bottomright");
+var PROVIDERS=[
+  {url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",opt:{maxZoom:19,attribution:"© OpenStreetMap contributors"}},
+  {url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",opt:{maxZoom:19,attribution:"Tiles © Esri"}}
+];
+var provIdx=0, tileLayer=null, loaded=0, errors=0;
+function useProvider(i){
+  if(tileLayer){map.removeLayer(tileLayer)}
+  provIdx=i; loaded=0; errors=0;
+  var p=PROVIDERS[i];
+  tileLayer=L.tileLayer(p.url,p.opt);
+  tileLayer.on("tileload",function(){loaded++; $("#mapnote").style.display="none"});
+  tileLayer.on("tileerror",function(){
+    errors++;
+    if(loaded===0 && errors>=6){
+      if(provIdx<PROVIDERS.length-1){ useProvider(provIdx+1); }
+      else { var n=$("#mapnote"); n.textContent=T.noTiles; n.style.display="block"; }
+    }
+  });
+  tileLayer.addTo(map);
+}
+useProvider(0);
+
+L.polyline(DATA.route,{color:"#fff",weight:9,opacity:.9,lineCap:"round",lineJoin:"round"}).addTo(map);
+L.polyline(DATA.route,{color:"#b4412b",weight:5,opacity:.95,dashArray:"1 10",lineCap:"round",lineJoin:"round"}).addTo(map);
+L.polyline(DATA.homeRoute,{color:"#2f5d62",weight:4,opacity:.9,dashArray:"4 8",lineCap:"round"}).addTo(map);
+
+function dist(a,b,c,d){var R=6371000,r=Math.PI/180,dl=(c-a)*r,dg=(d-b)*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x))}
+function pinIcon(label,cls){return L.divIcon({className:"",html:'<div class="pin '+(cls||"")+'"><b>'+label+'</b></div>',iconSize:[34,34],iconAnchor:[8,34],popupAnchor:[9,-34]})}
+function navLink(lat,lng){return "https://www.google.com/maps/dir/?api=1&destination="+lat+","+lng+"&travelmode=walking"}
+
+function storyBtn(s){
+  var b=el("button","ch story"); b.dataset.id=s.id; b.type="button";
+  b.innerHTML='<span class="ic">▶</span><span class="t"></span><span class="d">'+fmt(s.dur)+'</span><span class="bar"></span>';
+  b.querySelector(".t").textContent=s.title;
+  b.onclick=function(){ if(cur===s.id){ aud.paused?aud.play():aud.pause() } else playStory(STORY[s.id]) };
+  return b;
+}
+function storyGroup(leg){
+  var a=DATA.stories[leg]; if(!a||!a.length) return null;
+  var d=el("details","st"); d.dataset.leg=leg;
+  var sm=el("summary"); sm.innerHTML='<i></i> <b></b> <span></span>'; sm.querySelector("i").style.fontStyle="normal"; sm.querySelector("i").textContent=T.storiesHdr; sm.querySelector("b").textContent=T.toPlace(legTarget(leg)); d.appendChild(sm);
+  var np=el("p"); np.textContent=T.storiesNote; d.appendChild(np);
+  var chs=el("div","chs"); a.forEach(function(s){ chs.appendChild(storyBtn(s)) }); d.appendChild(chs);
+  return d;
+}
+function chBtn(c){
+  var ch=chapters[chIndex(c.id)];
+  var b=el("button",ch.walk?"ch walk":"ch"); b.dataset.id=c.id; b.type="button";
+  b.innerHTML='<span class="ic">▶</span><span class="t"></span><span class="d">'+fmt(ch.dur)+'</span><span class="bar"></span>';
+  b.querySelector(".t").textContent=c.title;
+  b.onclick=function(){ if(cur===c.id && !aud.paused){aud.pause()} else play(c.id) };
+  return b;
+}
+
+var bounds=L.latLngBounds(DATA.route);
+function popupFor(s, only){
+  var d=el("div","pop");
+  if(!only){
+    var h=el("h4"); h.textContent=s.title; d.appendChild(h);
+    var sb=el("div","sb"); sb.textContent=s.sub; d.appendChild(sb);
+  } else {
+    var sb2=el("div","sb"); sb2.textContent=s.n+". "+s.title; d.appendChild(sb2);
+  }
+  var chs=el("div","chs");
+  (only?[only]:s.chapters).forEach(function(c){chs.appendChild(chBtn(c))});
+  d.appendChild(chs);
+  if(!only){ var a=el("a","btn"); a.target="_blank"; a.rel="noopener"; a.href=navLink(s.lat,s.lng); a.textContent=T.walkHere; d.appendChild(a); }
+  return d;
+}
+var popOpts={maxWidth:290,autoPanPaddingTopLeft:[20,70],autoPanPaddingBottomRight:[78,20],closeButton:true};
+DATA.stops.forEach(function(s){
+  var m=L.marker([s.lat,s.lng],{icon:pinIcon(s.n),title:s.title,zIndexOffset:500}).addTo(map);
+  m.bindPopup(popupFor(s),popOpts);
+  m.on("click",function(){ closeSheet(); });
+  s._m=m;
+  s.chapters.forEach(function(c){
+    if(dist(s.lat,s.lng,c.lat,c.lng)>45){
+      var cm=L.marker([c.lat,c.lng],{icon:L.divIcon({className:"",html:'<div class="sub" data-sub="'+c.id+'"></div>',iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-8]}),title:c.title}).addTo(map);
+      cm.bindPopup(popupFor(s,c),popOpts);
+      cm.on("click",function(){ closeSheet(); });
+    }
+  });
+});
+map.on("popupopen",function(){ setUI() });
+var fin=L.marker([DATA.finish.lat,DATA.finish.lng],{icon:pinIcon(DATA.finish.badge,"fin"),title:DATA.finish.title}).addTo(map);
+fin.on("click",function(){ openSheet(); goCard("card-fin"); });
+
+function fitAll(){ map.fitBounds(bounds,{padding:[40,40]}) }
+$("#bFit").onclick=function(){ map.closePopup(); fitAll() };
+setTimeout(function(){map.invalidateSize();fitAll()},60);
+window.addEventListener("resize",function(){map.invalidateSize()});
+
+/* ---------- шторка ---------- */
+var sheet=$("#sheet"), head=$("#shHead");
+function setPeek(){ map.invalidateSize({pan:false}) }
+setPeek();
+var bMenu=$("#bMenu");
+function openSheet(){ sheet.classList.add("open"); bMenu.textContent="✕"; bMenu.setAttribute("aria-expanded","true") }
+function closeSheet(){ sheet.classList.remove("open"); bMenu.textContent="☰"; bMenu.setAttribute("aria-expanded","false") }
+bMenu.onclick=function(){ sheet.classList.contains("open") ? closeSheet() : openSheet() };
+(function(){
+  var g=$("#grab"), y0=null, dy=0, moved=false;
+  g.addEventListener("pointerdown",function(e){ y0=e.clientY; dy=0; moved=false; sheet.classList.add("drag"); try{g.setPointerCapture(e.pointerId)}catch(_){} });
+  g.addEventListener("pointermove",function(e){
+    if(y0===null) return; dy=e.clientY-y0; if(Math.abs(dy)>6) moved=true;
+    sheet.style.transform="translateY("+Math.max(dy,0)+"px)";
+  });
+  function end(){
+    if(y0===null) return;
+    sheet.classList.remove("drag"); sheet.style.transform="";
+    if(!moved || dy>30) closeSheet();
+    y0=null;
+  }
+  g.addEventListener("pointerup",end); g.addEventListener("pointercancel",end);
+})();
+
+/* ---------- чипы ---------- */
+var chips=$("#chips");
+(function(){
+  var c0=el("button","chip alt",'<i>🎧</i><span></span>'); c0.querySelector("span").textContent=T.intro; c0.onclick=function(){ play(DATA.intro.id) }; chips.appendChild(c0);
+  DATA.stops.forEach(function(s){
+    var c=el("button","chip",'<i>'+s.n+'</i><span></span>'); c.querySelector("span").textContent=s.short;
+    c.onclick=function(){ closeSheet(); map.flyTo([s.lat,s.lng],17,{duration:.7}); map.once("moveend",function(){ s._m.openPopup() }); };
+    chips.appendChild(c);
+  });
+  var cf=el("button","chip alt",'<i></i><span></span>'); cf.querySelector("i").textContent=DATA.finish.badge; cf.querySelector("span").textContent=T.finish; cf.onclick=function(){ closeSheet(); map.flyTo([DATA.finish.lat,DATA.finish.lng],16,{duration:.7}); }; chips.appendChild(cf);
+})();
+
+/* ---------- список ---------- */
+var list=$("#list");
+function goCard(id){var c=document.getElementById(id); if(!c) return; setTimeout(function(){ c.scrollIntoView({behavior:"smooth",block:"start"}); },300); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash")}
+(function(){
+  var c=el("section","card"); c.id="card-start";
+  var h=el("div","head"); h.innerHTML='<div class="badge alt">🎧</div><div><h3></h3><div class="subt"></div></div>';
+  h.querySelector("h3").textContent=T.intro; h.querySelector(".subt").textContent=T.introSub(Math.max(1,Math.round(DATA.intro.dur/60)));
+  c.appendChild(h);
+  var chs=el("div","chs"); chs.appendChild(chBtn({id:DATA.intro.id,title:DATA.intro.title})); c.appendChild(chs);
+  list.appendChild(c);
+})();
+DATA.stops.forEach(function(s){
+  var c=el("section","card"); c.id="card-"+s.n;
+  var h=el("div","head");
+  h.innerHTML='<div class="badge">'+s.n+'</div><div><h3></h3><div class="subt"></div></div>';
+  h.querySelector("h3").textContent=s.title; h.querySelector(".subt").textContent=s.sub;
+  h.onclick=function(){ closeSheet(); map.flyTo([s.lat,s.lng],17,{duration:.7}); map.once("moveend",function(){ s._m.openPopup() }); };
+  c.appendChild(h);
+  var chs=el("div","chs"); s.chapters.forEach(function(ch){chs.appendChild(chBtn(ch)); if(ch.walk && ch.depart){ var g=storyGroup(ch.leg); if(g) chs.appendChild(g) }}); c.appendChild(chs);
+  var row=el("div","row"); row.innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+navLink(s.lat,s.lng)+'"></a>'; row.firstChild.textContent=T.walkHere;
+  c.appendChild(row);
+  if(s.walk){ var nx=el("div","next"); nx.textContent="➜ "+s.walk; c.appendChild(nx) }
+  list.appendChild(c);
+});
+(function(){
+  var f=DATA.finish;
+  var c=el("section","card"); c.id="card-fin";
+  var h=el("div","head"); h.innerHTML='<div class="badge alt"></div><div><h3></h3><div class="subt"></div></div>';
+  h.querySelector(".badge").textContent=f.badge; h.querySelector("h3").textContent=f.title; h.querySelector(".subt").textContent=f.sub;
+  h.onclick=function(){ closeSheet(); map.flyTo([f.lat,f.lng],16,{duration:.7}) };
+  c.appendChild(h);
+  list.appendChild(c);
+  if(DATA.credit) list.appendChild(el("div","credit",DATA.credit));
+})();
+
+/* ---------- где я: точка + направление ---------- */
+var watchId=null, meMarker=null, meCircle=null, meCone=null, follow=false, heading=null, lastCompass=0, compassOn=false;
+var btnLoc=$("#bLoc"), note=$("#mapnote");
+function showNote(t,ms){note.textContent=t;note.style.display="block"; if(ms) setTimeout(function(){note.style.display="none"},ms)}
+function setHeading(h){
+  if(h==null||isNaN(h)) return;
+  if(heading==null) heading=h; else { var d=((h-heading+540)%360)-180; heading=(heading+d*0.3+360)%360; }
+  if(meCone){ meCone.style.display="block"; meCone.style.transform="rotate("+heading.toFixed(1)+"deg)"; }
+}
+function onOrient(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==="number" && !isNaN(e.webkitCompassHeading)) h=e.webkitCompassHeading;
+  else if((e.type==="deviceorientationabsolute"||e.absolute) && e.alpha!=null) h=360-e.alpha;
+  if(h==null) return;
+  var a=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(window.orientation||0);
+  lastCompass=Date.now(); setHeading((h+a+360)%360);
+}
+function startCompass(){
+  if(compassOn) return;
+  compassOn=true;
+  window.addEventListener("deviceorientationabsolute",onOrient,true);
+  if(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function"){
+    try{
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if(r==="granted"){ window.addEventListener("deviceorientation",onOrient,true); }
+        else showNote(T.compassDenied,5000);
+      }).catch(function(){});
+    }catch(e){}
+  } else {
+    window.addEventListener("deviceorientation",onOrient,true);
+  }
+}
+function stopTracking(){
+  guideOff();
+  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
+  window.removeEventListener("deviceorientation",onOrient,true); window.removeEventListener("deviceorientationabsolute",onOrient,true); compassOn=false;
+  if(meMarker){map.removeLayer(meMarker);map.removeLayer(meCircle);meMarker=meCircle=meCone=null}
+  heading=null; follow=false; btnLoc.classList.remove("on","dim");
+}
+btnLoc.onclick=function(){
+  if(watchId!==null){
+    if(follow){ stopTracking(); }
+    else { follow=true; btnLoc.classList.add("on"); btnLoc.classList.remove("dim"); if(meMarker) map.flyTo(meMarker.getLatLng(),Math.max(map.getZoom(),17),{duration:.6}); }
+    return;
+  }
+  startCompass(); // iOS: запрос разрешения должен идти прямо из нажатия
+  if(!navigator.geolocation){showNote(T.noGeo,5000);return}
+  var first=true; follow=true; btnLoc.classList.add("on");
+  watchId=navigator.geolocation.watchPosition(function(p){
+    var ll=[p.coords.latitude,p.coords.longitude];
+    if(!meMarker){
+      meMarker=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="me-wrap"><div class="cone"></div><div class="dot"></div></div>',iconSize:[90,90],iconAnchor:[45,45]}),zIndexOffset:2000,interactive:false}).addTo(map);
+      meCircle=L.circle(ll,{radius:p.coords.accuracy,color:"#1a73e8",weight:1,fillOpacity:.1,interactive:false}).addTo(map);
+      meCone=meMarker.getElement().querySelector(".cone");
+      if(heading!=null) setHeading(heading);
+    } else {meMarker.setLatLng(ll);meCircle.setLatLng(ll);meCircle.setRadius(p.coords.accuracy)}
+    if(p.coords.heading!=null && !isNaN(p.coords.heading) && p.coords.speed>0.8 && Date.now()-lastCompass>3000) setHeading(p.coords.heading);
+    guideCheck(ll,p.coords.accuracy);
+    if(first){first=false;map.flyTo(ll,Math.max(map.getZoom(),16.5),{duration:.7})}
+    else if(follow){map.panTo(ll,{animate:true,duration:.5})}
+  },function(err){
+    // временный сбой GPS не выключает отслеживание: оно само продолжится
+    if(err && err.code!==1){ showNote(T.gpsLost,3000); return }
+    stopTracking();
+    showNote(T.geoFail,6000);
+  },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+};
+map.on("dragstart",function(){ if(watchId!==null && follow){ follow=false; btnLoc.classList.remove("on"); btnLoc.classList.add("dim"); } });
+
+/* ---------- гид: ведёт по порядку, сам включает нужную запись ---------- */
+// главы идут в chapters по порядку экскурсии; [0] это вступление
+var guide=false, queue=[], nextI=1, waiting=null, located=false, offCount=0, lock=null, btnGuide=$("#bGuide");
+var lastFixAt=0, curP=null, fired={}, trail=[], hitI=-1, hitN=0, hold=false, lastEnd=0, lastLL=null, lastAcc=999, curDur=0;
+var card=$("#tourcard"), hintEl=$("#tourhint"), btnGo=$("#bGo");
+var SILENCE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function refreshCard(){ card.style.display=(guide && (hintEl.textContent || btnGo.style.display==="block" || $("#dl").textContent)) ? "block":"none" }
+function showHint(t,go){ hintEl.textContent=t||""; hintEl.style.display=t?"block":"none"; btnGo.style.display=go?"block":"none"; refreshCard(); renderNow() }
+function keepAwake(){
+  if(!guide || !navigator.wakeLock || document.visibilityState!=="visible") return;
+  navigator.wakeLock.request("screen").then(function(l){ if(!guide){l.release();return} lock=l }).catch(function(){ showNote(T.wakeFail,7000) });
+}
+document.addEventListener("visibilitychange",keepAwake);
+function guideOff(){
+  guide=false; queue=[]; waiting=null; showHint("");
+  if(isStory()) aud.pause();
+  btnGuide.classList.remove("on"); btnGuide.setAttribute("aria-pressed","false"); btnGuide.textContent=T.start;
+  if(lock){lock.release().catch(function(){});lock=null}
+  renderNow();
+}
+btnGuide.onclick=function(){
+  if(guide){ guideOff(); return }
+  // iPhone разрешает звук только после нажатия: «будим» плеер прямо здесь
+  if(cur===null){ aud.src=SILENCE; var p=aud.play(); if(p&&p.catch) p.catch(function(){}) }
+  trail=[]; hitI=-1; hitN=0; curP=null; fired={}; lastFixT=0; badN=0; guide=true; located=false; queue=[]; waiting=null; offCount=0; hold=false; lastEnd=Date.now(); closeSheet(); map.closePopup();
+  btnGuide.classList.add("on"); btnGuide.setAttribute("aria-pressed","true"); btnGuide.textContent=T.stop;
+  if(watchId===null) btnLoc.onclick(); else { follow=true; btnLoc.classList.add("on"); if(meMarker) guideCheck([meMarker.getLatLng().lat,meMarker.getLatLng().lng],meCircle.getRadius()) }
+  showHint(T.locating);
+  keepAwake();
+  prefetch();
+  renderNow();
+};
+function isIdle(){ return cur===null || aud.paused || aud.ended }
+// после главы на остановке следующая «дорожная» запись ждёт кнопку: гид не знает, когда вы готовы идти
+function offerDeparture(){
+  var c=chapters[nextI];
+  if(!guide || !c || !c.depart || queue.length || !isIdle()) return false;
+  waiting=nextI; showHint(T.pressGo,true); return true;
+}
+btnGo.onclick=function(){ if(waiting===null) return; var i=waiting; waiting=null; play(chapters[i].id,true) };
+function trigger(i){
+  var c=chapters[i]; fired[i]=Date.now(); waiting=null; recomputeNext();
+  // ориентир важнее рассказа: прерываем его, если до конца ещё далеко
+  var paused = cur!==null && aud.paused && !aud.ended;   // вы сами поставили паузу: ждём, а не перебиваем
+  if(paused){ queue.push(c.id); showNote(T.nextPaused(c.title),6000) }
+  else if(isIdle() || (isStory() && (aud.duration||curDur)-aud.currentTime>7)) play(c.id,true);
+  else { queue.push(c.id); showNote(T.nextNote(c.title),4000) }
+  renderNow();
+}
+function metersToPath(ll,path){
+  var K=111320, kx=K*Math.cos(ll[0]*Math.PI/180), best=1e9;
+  for(var i=1;i<path.length;i++){
+    var ax=(path[i-1][1]-ll[1])*kx, ay=(path[i-1][0]-ll[0])*K, bx=(path[i][1]-ll[1])*kx, by=(path[i][0]-ll[0])*K;
+    var dx=bx-ax, dy=by-ay, s=dx*dx+dy*dy, t=s?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/s)):0;
+    best=Math.min(best,Math.hypot(ax+t*dx,ay+t*dy));
+  }
+  return best;
+}
+function isStory(){ return !!cur && cur.indexOf("s_")===0 }
+// в паузах между ориентирами рассказываем истории своего участка
+function maybeStory(){
+  if(!guide || !located || hold || waiting!==null || queue.length) return;
+  if(cur!==null && !aud.ended) return;          // что-то играет или человек сам поставил паузу
+  if(Date.now()-lastEnd<4000) return;
+  var tl=trail.length;                                    // рассказываем, только пока вы идёте
+  if(tl<2 || Date.now()-trail[tl-1][0]>8000 || trail[tl-1][0]-trail[0][0]<8000 || dist(trail[0][1][0],trail[0][1][1],trail[tl-1][1][0],trail[tl-1][1][1])<15) return;
+  var c=chapters[nextI];
+  if(!c || c.depart || !c.leg || !lastLL || lastAcc>60) return;
+  if(curP===null || c.s-curP<(c.radius||40)+20) return;   // ориентир уже рядом
+  if(metersToPath(lastLL,DATA.guided)>90) return;
+  var list=DATA.stories[c.leg]||[];
+  for(var i=0;i<list.length;i++) if(!played[list[i].id]){ playStory(list[i]); return }
+}
+setInterval(function(){
+  // стоите на месте и телефон не присылает новых замеров: считаем последний ещё раз (нужно два совпадения подряд)
+  if(guide && lastLL && lastAcc<=60 && Date.now()-lastFixAt>2500) guideCheck(lastLL,lastAcc,true);
+  maybeStory();
+},1500);
+// рассказ прервали до ~70%: снимаем отметку, гид позже начнёт его заново на том же участке
+function dropStory(){
+  if(!isStory() || heard[cur] || aud.ended) return;
+  var d=aud.duration||curDur;
+  if(!(d>0) || aud.currentTime/d<0.7){ delete played[cur]; saveHeard() }
+}
+function playStory(s){
+  var st=STORY[s.id]; hold=false; if(cur!==s.id) dropStory();
+  played[s.id]=1; saveHeard(); cur=s.id; curDur=s.dur; aud.src=blobUrl(s.id); aud.playbackRate=speeds[sp];
+  $("#pName").textContent=s.title; $("#pSub").textContent=T.storySub(st.n,st.of,legTarget(st.leg));
+  $("#pDur").textContent=fmt(s.dur); $("#pSeek").value=0;
+  if("mediaSession" in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:T.app,album:T.storyAlbum}); }
+  document.body.classList.add("playing");
+  var p=aud.play(); if(p&&p.catch) p.catch(function(){});
+  setUI();
+}
+/* Место на маршруте (метры от начала) определяет, какая запись следующая. Порядок проигрывания на это не влияет. */
+var PK=111320, PKX=PK*Math.cos(52.51*Math.PI/180), CUM=[0];
+(function(){ var g=DATA.guided; for(var i=1;i<g.length;i++) CUM.push(CUM[i-1]+Math.hypot((g[i][0]-g[i-1][0])*PK,(g[i][1]-g[i-1][1])*PKX)) })();
+// кандидаты: на каждом отрезке пути ближайшая к вам точка, но только в окне [lo,hi] метров от начала пути
+function cands(ll,lo,hi){
+  var g=DATA.guided, out=[];
+  for(var i=1;i<g.length;i++){
+    var L=CUM[i]-CUM[i-1]; if(CUM[i]<lo || CUM[i-1]>hi) continue;
+    var ax=(g[i-1][1]-ll[1])*PKX, ay=(g[i-1][0]-ll[0])*PK, bx=(g[i][1]-ll[1])*PKX, by=(g[i][0]-ll[0])*PK;
+    var dx=bx-ax, dy=by-ay, q=dx*dx+dy*dy, t=q?-(ax*dx+ay*dy)/q:0;
+    var tlo=L?Math.max(0,(lo-CUM[i-1])/L):0, thi=L?Math.min(1,(hi-CUM[i-1])/L):1;
+    t=Math.max(tlo,Math.min(thi,Math.max(0,Math.min(1,t))));
+    out.push([CUM[i-1]+t*L, Math.hypot(ax+t*dx,ay+t*dy)]);
+  }
+  return out;
+}
+// лучший кандидат: ближайший к вам; при почти равных побеждает тот, что ближе к ожидаемому месту
+function bestOf(c,pred,lam){ var b=null, bk=1e9; c.forEach(function(x){ var k=x[1]+lam*Math.abs(x[0]-pred); if(k<bk){bk=k;b=x} }); return b }
+var lastFixT=0, badN=0;
+// Положение на маршруте двигается плавно: за один замер вперёд не больше 8 м + 2,5 м/с·время, назад не больше 5 м.
+// Окно не даёт перескочить на соседнюю улицу, единичные скачки GPS почти ничего не сдвигают.
+function updateProgress(ll,acc){
+  var now=Date.now(), dt=lastFixT?Math.min((now-lastFixT)/1000,20):1; lastFixT=now;
+  if(curP===null){
+    var c0=cands(ll,-1,1e9), b0=null; c0.forEach(function(x){ if(!b0 || x[1]<b0[1]) b0=x });
+    if(!b0 || b0[1]>150) return false; curP=b0[0]; return true;
+  }
+  var pred=curP+1.3*Math.min(dt,15);
+  var r=bestOf(cands(ll,curP-5,curP+8+2.5*dt),pred,0.3);
+  if(r && r[1]<=70){ curP=r[0]; badN=0 }
+  else if(++badN>=8 && acc<=30){   // долго не сходится: ищем место заново по всему пути, только если сигнал точный и вы явно рядом с ним
+    var g=bestOf(cands(ll,-1,1e9),curP,0.05); if(g && g[1]<=25){ curP=g[0]; badN=0 }
+  }
+  return true;
+}
+// следующая = ближайшая впереди по месту, которую ещё не рассказывали «на месте»
+function recomputeNext(){
+  if(curP===null) return;
+  nextI=chapters.length;
+  // пропущенную запись ещё рассказываем, если вы её недалеко прошли: главу про остановку до 150 м, подсказку по дороге до 60 м
+  for(var i=1;i<chapters.length;i++){ var cc=chapters[i]; if(!fired[i] && cc.s>=curP-((cc.walk||cc.depart)?60:150)){ nextI=i; break } }
+}
+function guideCheck(ll,acc,syn){
+  lastLL=ll; lastAcc=acc; if(!syn) lastFixAt=Date.now();
+  if(!guide){ renderNow(); return }
+  if(acc>60){ if(!located) showHint(T.waitGps); return }
+  if(!updateProgress(ll,acc)){ if(!located) showHint(T.farAway); return }
+  if(!located){ located=true; showHint("") }
+  // записи, прослушанные раньше времени, снова станут доступны, когда вы дойдёте до их места
+  for(var k in fired){ if(fired[k] && chapters[k].s>curP+120 && Date.now()-fired[k]>30000) delete fired[k] }
+  recomputeNext();
+  if(waiting!==null && waiting!==nextI){ waiting=null; showHint("") }
+  // следим за движением: пока вы стоите и рассматриваете место, гид ничего нового не начинает
+  var now=Date.now(); trail.push([now,ll]); while(trail.length && now-trail[0][0]>25000) trail.shift();
+  // включаем только следующую запись по порядку. Перескочить через одну можно лишь при уверенном сигнале:
+  // несколько точных замеров подряд рядом с более дальней точкой, а до пропущенной далеко
+  var cand=-1, need=2;
+  if(acc<=50 && waiting===null && queue.length<2){
+    var nc=chapters[nextI];
+    if(nc){ if(nc.depart) offerDeparture(); else if(curP>=nc.s-(nc.radius||40)) cand=nextI }
+  }
+  if(cand>=0 && cand===hitI) hitN++; else { hitI=cand; hitN=cand>=0?1:0 }
+  if(cand>=0 && hitN>=need){ hitI=-1; hitN=0; trigger(cand); return }
+  if(curP>60 && acc<=30){
+    offCount = metersToPath(ll,DATA.guided)>70 ? offCount+1 : 0;
+    if(offCount>=3){ showNote(T.offRoute,5000); offCount=0 }
+  }
+  renderNow();
+}
+
+/* ---------- плеер ---------- */
+var aud=$("#aud"), cur=null, blobs={}, autoNext=true, speeds=[1,1.15,1.3,0.9], sp=0;
+function isFile(id){ return window.AUDIO[id].indexOf(".m4a")>0 }
+// записи отдельными файлами: берём из памяти телефона или из сети и сохраняем
+function loadFile(id){
+  var url=window.AUDIO[id];
+  function net(c){ return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); if(c) c.put(url,r.clone()).catch(function(){}); return r.blob() }) }
+  var got = window.caches ? caches.open("berlin-walk-audio").then(function(c){ return c.match(url).then(function(r){ return r?r.blob():net(c) }) },function(){ return net() }) : net();
+  return got.then(function(b){ if(!blobs[id]) blobs[id]=URL.createObjectURL(new Blob([b],{type:"audio/mp4"})) });
+}
+// порядок докачки: 3 ближайших ориентира, по 3 рассказа перед ними, потом всё остальное по ходу маршрута
+function loadOrder(){
+  var out=[], seen={};
+  function add(id){ if(!seen[id]){ seen[id]=1; out.push(id) } }
+  function road(i){ var c=chapters[i]; return (c && c.leg && DATA.stories[c.leg]) || [] }
+  for(var i=nextI;i<Math.min(nextI+3,chapters.length);i++) add(chapters[i].id);
+  road(nextI).filter(function(s){return !played[s.id]}).slice(0,3).forEach(function(s){add(s.id)});
+  function from(a,b){ for(var i=a;i<b;i++){ add(chapters[i].id); road(i).forEach(function(s){add(s.id)}) } }
+  from(nextI,chapters.length); from(0,nextI);
+  return out;
+}
+var inflight={}, active=0, netFail=false, PARALLEL=3;
+function prefetch(){
+  if(netFail || !isFile(DATA.intro.id)) return;
+  var all=loadOrder(), left=all.filter(function(id){return !blobs[id]});
+  $("#dl").textContent = left.length ? T.loaded(all.length-left.length,all.length) : ""; refreshCard();
+  left.filter(function(id){return !inflight[id]}).slice(0,PARALLEL-active).forEach(function(id){
+    inflight[id]=1; active++;
+    function done(){ delete inflight[id]; active-- }
+    loadFile(id).then(function(){ done(); prefetch() },function(){
+      done(); if(netFail) return;
+      netFail=true; $("#dl").textContent=T.noNet(all.length-left.length,all.length); refreshCard();
+      setTimeout(function(){ netFail=false; prefetch() },5000);
+    });
+  });
+}
+function blobUrl(id){
+  if(blobs[id]) return blobs[id];
+  if(isFile(id)){ loadFile(id).catch(function(){}); return window.AUDIO[id] }
+  var bin=atob(window.AUDIO[id]), n=bin.length, u8=new Uint8Array(n);
+  for(var i=0;i<n;i++) u8[i]=bin.charCodeAt(i);
+  blobs[id]=URL.createObjectURL(new Blob([u8],{type:"audio/mp4"}));
+  return blobs[id];
+}
+function setUI(){
+  document.querySelectorAll(".ch").forEach(function(b){
+    var on=cur && b.dataset.id===cur;
+    b.classList.toggle("cur",!!on);
+    b.querySelector(".ic").textContent=(on && !aud.paused)?"❚❚":"▶";
+    if(!on) b.querySelector(".bar").style.width="0";
+    b.classList.toggle("heard",!!heard[b.dataset.id]);
+  });
+  document.querySelectorAll("details.st").forEach(function(d){
+    var a=DATA.stories[d.dataset.leg], n=a.filter(function(s){return heard[s.id]}).length;
+    d.querySelector("summary span").textContent=T.storyCount(a.length,n);
+    if(cur && STORY[cur] && STORY[cur].leg===d.dataset.leg) d.open=true;
+  });
+  document.querySelectorAll("[data-sub]").forEach(function(x){x.classList.toggle("active", !!cur && x.dataset.sub===cur)});
+  $("#bPlay").textContent=aud.paused?"▶":"❚❚"; $("#bPause").textContent=aud.paused?"▶":"❚❚";
+  document.querySelectorAll(".pin").forEach(function(p){p.classList.remove("active")});
+  var ci=cur?chIndex(cur):-1;
+  if(ci>=0 && chapters[ci].stop>0){ var s=DATA.stops[chapters[ci].stop-1]; var e=s._m.getElement(); if(e){var pe=e.querySelector(".pin"); if(pe) pe.classList.add("active")} }
+  renderNow();
+}
+/* ---------- что сейчас звучит и к какому месту это относится ---------- */
+function r10(m){ m=Math.abs(m); return m<95 ? Math.max(10,Math.round(m/10)*10) : Math.round(m/50)*50 }
+function kindOf(id){ if(STORY[id]) return "story"; var i=chIndex(id); return i<=0 ? "intro" : (chapters[i].walk ? "hint" : "stop") }
+function legPath(leg){
+  var r=(DATA.legs||{})[leg], g=DATA.guided, out=[]; if(!r) return out;
+  for(var i=0;i<g.length;i++) if(CUM[i]>=r[0]-0.5 && CUM[i]<=r[1]+0.5) out.push(g[i]);
+  return out;
+}
+var markId=null, markLayer=null;
+function markPlace(){
+  var id=(cur!==null && document.body.classList.contains("playing")) ? cur : null;
+  if(id===markId) return; markId=id;
+  if(markLayer){ map.removeLayer(markLayer); markLayer=null }
+  if(!id) return;
+  var k=kindOf(id);
+  if(k==="story"){ var p=legPath(STORY[id].leg); if(p.length>1) markLayer=L.polyline(p,{color:"#8e5bd0",weight:13,opacity:.45,lineCap:"round",interactive:false}).addTo(map) }
+  else if(k!=="intro"){ var c=chapters[chIndex(id)]; markLayer=L.circleMarker([c.lat,c.lng],{radius:17,color:k==="stop"?"#b4412b":"#2f5d62",weight:4,fill:false,className:"pulse",interactive:false}).addTo(map) }
+}
+function showPlace(){
+  if(cur===null) return; var k=kindOf(cur);
+  if(k==="intro") return;
+  closeSheet(); map.closePopup();
+  if(watchId!==null && follow){ follow=false; btnLoc.classList.remove("on"); btnLoc.classList.add("dim") }
+  if(k==="story"){ var p=legPath(STORY[cur].leg); if(p.length>1) map.flyToBounds(L.latLngBounds(p),{padding:[50,120],duration:.6,maxZoom:17.5}) }
+  else { var c=chapters[chIndex(cur)]; map.flyTo([c.lat,c.lng],Math.max(map.getZoom(),17.5),{duration:.6}) }
+}
+function whereText(id){
+  var k=kindOf(id);
+  if(k==="intro") return T.whereIntro;
+  if(k==="story") return T.whereStory(legTarget(STORY[id].leg));
+  var c=chapters[chIndex(id)];
+  if(guide && located && curP!==null && c.s!=null){
+    var d=c.s-curP;
+    if(Math.abs(d)<=35) return T.whereHere;
+    return d>0 ? T.whereAhead(r10(d)) : T.whereBehind(r10(d));
+  }
+  if(lastLL && lastAcc<=60){
+    var m=dist(lastLL[0],lastLL[1],c.lat,c.lng);
+    return m<=35 ? T.whereHere : T.whereDist(r10(m));
+  }
+  return T.whereTap;
+}
+function nextText(){
+  if(!guide || !located) return "";
+  function q(t){ return "<b>"+T.lq+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+T.rq+"</b>" }
+  if(queue.length){ var qi=chIndex(queue[0]); if(qi>=0) return T.nextAfter(q(chapters[qi].title)) }
+  var c=chapters[nextI];
+  if(!c) return T.nextEnd;
+  if(c.depart) return T.nextGo(q(c.title));
+  var d=c.s-(c.radius||40)-curP;
+  return d>15 ? T.nextIn(q(c.title),r10(d)) : T.nextSoon(q(c.title));
+}
+var nowBox=$("#now");
+function renderNow(){
+  var on=cur!==null && document.body.classList.contains("playing");
+  // карточка гида (подсказка или кнопка «Идём дальше») уже всё объясняет: «тишину» рядом не показываем
+  var cardBusy=!!hintEl.textContent || btnGo.style.display==="block";
+  var k=on?kindOf(cur):"idle";
+  nowBox.className="k-"+k+((on || (guide && !cardBusy))?" show":"");
+  var tn=$("#tNext"), wt=(guide && waiting!==null && chapters[waiting]) ? T.nextWait(chapters[waiting].title) : "";
+  tn.textContent=wt; tn.style.display=wt?"block":"none";
+  $("#nPlay").style.display=$("#nSkip").style.display=on?"":"none";
+  if(on){
+    var kind, title;
+    if(k==="story"){ var s=STORY[cur]; kind=T.kindStory(s.n,s.of); title=s.title }
+    else { var c=chapters[chIndex(cur)]; title=c.title;
+      kind = k==="intro" ? T.intro : k==="hint" ? T.kindHint : T.kindStop(c.stop,DATA.stops[c.stop-1].short) }
+    $("#nKind").textContent=kind; $("#nTitle").textContent=title; $("#nWhere").textContent=whereText(cur);
+    $("#nPlay").textContent=aud.paused?"▶":"❚❚";
+  } else {
+    $("#nKind").textContent=T.silence; $("#nLeft").textContent=""; $("#nBar").style.width="0";
+    $("#nTitle").textContent = !located ? T.sLocating : waiting!==null ? T.sWaitGo : T.sPause;
+    $("#nWhere").textContent = located && waiting===null ? T.sStories : "";
+  }
+  var nt=nextText(), nx=$("#nNext"); nx.innerHTML=nt; nx.style.display=nt?"block":"none";
+  markPlace();
+}
+$("#nTxt").onclick=$("#nK").onclick=$("#nWhere").onclick=showPlace;
+$("#nPlay").onclick=function(){ if(!cur) return; aud.paused?aud.play():aud.pause() };
+// пропустить запись: считаем её законченной (гид сам решит, что дальше)
+$("#nSkip").onclick=function(){
+  if(cur===null) return; var id=cur; aud.pause(); aud.dispatchEvent(new Event("ended"));
+  if(cur===id){ document.body.classList.remove("playing"); cur=null; aud.removeAttribute("src"); setUI() }
+};
+$("#bReset").onclick=function(){ heard={}; played={}; saveHeard(); setUI(); showNote(T.resetDone,2500) };
+function play(id,byGuide){
+  var ci=chIndex(id); if(ci<0) return;
+  hold=false;
+  if(cur!==id){
+    dropStory();
+    cur=id; curDur=chapters[ci].dur; aud.src=blobUrl(id); aud.playbackRate=speeds[sp];
+    $("#pName").textContent=chapters[ci].title; $("#pSub").textContent=chapters[ci].sub+" · "+(ci+1)+"/"+chapters.length;
+    $("#pDur").textContent=fmt(chapters[ci].dur); $("#pSeek").value=0;
+    if("mediaSession" in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:chapters[ci].title,artist:T.app,album:chapters[ci].sub}); }
+  }
+  if(guide){
+    if(!byGuide){ queue=[]; waiting=null }
+    fired[ci]=Date.now(); recomputeNext();
+    showHint("");
+  }
+  document.body.classList.add("playing");
+  var p=aud.play(); if(p&&p.catch) p.catch(function(){});
+  setUI();
+}
+function step(d){
+  if(isStory()){ if(d>0){ aud.currentTime=aud.duration||curDur; aud.play() } else aud.currentTime=0; return }
+  var ci=chIndex(cur)+d; if(ci>=0&&ci<chapters.length) play(chapters[ci].id) }
+aud.addEventListener("play",setUI); aud.addEventListener("pause",setUI);
+aud.addEventListener("ended",function(){
+  if(cur===null) return;
+  lastEnd=Date.now(); heard[cur]=1; saveHeard();
+  if(isStory()){ if(guide && queue.length) play(queue.shift(),true); else setUI(); return }
+  var ci=chIndex(cur), nx=chapters[ci+1];
+  if(guide){
+    if(queue.length){ play(queue.shift(),true); return }
+    setUI(); if(!offerDeparture()) showHint("");
+    return;
+  }
+  // без гида «Авто» не трогает дорожные записи: они привязаны к месту
+  if(autoNext && nx && !nx.walk && !chapters[ci].walk) step(1); else setUI();
+});
+var seeking=false, sk=$("#pSeek");
+aud.addEventListener("timeupdate",function(){
+  if(cur===null) return;
+  var d=aud.duration||curDur;
+  $("#pCur").textContent=fmt(aud.currentTime); $("#pDur").textContent=fmt(d);
+  if(!seeking) sk.value=Math.round(1000*aud.currentTime/d);
+  $("#nLeft").textContent="−"+fmt(Math.max(0,d-aud.currentTime)); $("#nBar").style.width=(100*aud.currentTime/d)+"%";
+  document.querySelectorAll('.ch[data-id="'+cur+'"] .bar').forEach(function(b){ b.style.width=(100*aud.currentTime/d)+"%" });
+});
+sk.addEventListener("input",function(){seeking=true; var d=aud.duration||0; $("#pCur").textContent=fmt(d*sk.value/1000)});
+sk.addEventListener("change",function(){var d=aud.duration||0; aud.currentTime=d*sk.value/1000; seeking=false});
+$("#bPlay").onclick=$("#bPause").onclick=function(){ if(!cur) return; aud.paused?aud.play():aud.pause() };
+$("#bBack").onclick=function(){aud.currentTime=Math.max(0,aud.currentTime-15)};
+$("#bFwd").onclick=function(){aud.currentTime=Math.min(aud.duration||1e9,aud.currentTime+15)};
+$("#bPrev").onclick=function(){ if(aud.currentTime>4){aud.currentTime=0}else step(-1) };
+$("#bNext").onclick=function(){step(1)};
+$("#bSpeed").onclick=function(){sp=(sp+1)%speeds.length; aud.playbackRate=speeds[sp]; $("#bSpeed").textContent=speeds[sp]+"×"};
+$("#bAuto").onclick=function(){autoNext=!autoNext; $("#bAuto").classList.toggle("on",autoNext)};
+$("#bClose").onclick=function(){queue=[]; hold=true; aud.pause(); dropStory(); document.body.classList.remove("playing"); cur=null; aud.removeAttribute("src"); setUI()};
+if("mediaSession" in navigator){
+  var ms=navigator.mediaSession;
+  ms.setActionHandler("play",function(){aud.play()});
+  ms.setActionHandler("pause",function(){aud.pause()});
+  ms.setActionHandler("previoustrack",function(){step(-1)});
+  ms.setActionHandler("nexttrack",function(){step(1)});
+  try{ms.setActionHandler("seekbackward",function(){aud.currentTime=Math.max(0,aud.currentTime-15)});
+  ms.setActionHandler("seekforward",function(){aud.currentTime=Math.min(aud.duration||1e9,aud.currentTime+15)})}catch(e){}
+}
+}   // startTour
+
+/* ---------- запуск: ?tour=<id>&lang=<язык> открывает экскурсию, без параметров показываем выбор ---------- */
+var pick=null;
+TOURS.forEach(function(t){ if(!pick && t.id===Q.tour && (!Q.lang || t.lang===Q.lang)) pick=t });
+if(pick) loadTour(pick); else showPicker();
+})();
+</script>
+</body>
+</html>

@@ -1086,12 +1086,11 @@ var list=$("#list");
 function goCard(id){var c=document.getElementById(id); if(!c) return; setTimeout(function(){ c.scrollIntoView({behavior:"smooth",block:"start"}); },300); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash")}
 (function(){
   var c=el("section","card"); c.id="card-start";
-  var h=el("div","head"); h.innerHTML='<div class="badge alt">🚆</div><div><div class="time">до 12:30</div><h3>Дорога до старта</h3><div class="subt">Kantstraße 48 → Alexanderplatz</div></div>';
+  var h=el("div","head"); h.innerHTML='<div class="badge alt">🚆</div><div><div class="time">до 12:30</div><h3>Дорога до старта</h3><div class="subt">до Alexanderplatz</div></div>';
   c.appendChild(h);
-  c.appendChild(el("div","info",'<ul><li><b>S-Bahn, быстрее всего (~26 мин):</b> до станции S Charlottenburg около 8 минут пешком, дальше S3 или S5 на восток до Alexanderplatz. Проверьте в навигаторе: ближе может оказаться S Savignyplatz на тех же линиях.</li><li><b>Метро (~38 мин):</b> около 12 минут пешком до U Bismarckstraße, дальше U2 без пересадок до Alexanderplatz.</li><li><b>Билет AB:</b> около 4 € в одну сторону.</li></ul>'));
   c.appendChild(el("div","note","Пока едете, включите вступление. Оно займёт около "+Math.round(DATA.intro.dur/60)+" мин."));
   var chs=el("div","chs"); chs.appendChild(chBtn({id:DATA.intro.id,title:DATA.intro.title})); c.appendChild(chs);
-  var r=el("div","row"); r.innerHTML='<a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Kantstra%C3%9Fe+48,+Berlin&destination=Alexanderplatz,+Berlin&travelmode=transit">Маршрут в картах</a>';
+  var r=el("div","row"); r.innerHTML='<a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Alexanderplatz,+Berlin&travelmode=transit">Маршрут в картах</a>';
   c.appendChild(r);
   list.appendChild(c);
 })();
@@ -1117,9 +1116,7 @@ DATA.stops.forEach(function(s){
   h.querySelector("h3").textContent=f.title; h.querySelector(".subt").textContent=f.sub;
   h.onclick=function(){ closeSheet(); map.flyTo([f.lat,f.lng],16,{duration:.7}) };
   c.appendChild(h);
-  c.appendChild(el("div","info",'<ul><li><b>Обратно:</b> U2 от Potsdamer Platz без пересадок до Bismarckstraße, дальше пешком до Kantstraße 48 (около 12 минут).</li><li><b>Бюджет:</b> транспорт около 8 € (два билета AB), входы 0 €, еда и напитки по желанию.</li></ul>'));
-  var r=el("div","row"); r.innerHTML='<a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin='+f.lat+','+f.lng+'&destination=Kantstra%C3%9Fe+48,+Berlin&travelmode=transit">Маршрут домой</a>';
-  c.appendChild(r);
+  c.appendChild(el("div","info",'<ul><li><b>Бюджет:</b> транспорт около 8 € (два билета AB), входы 0 €, еда и напитки по желанию.</li></ul>'));
   list.appendChild(c);
   list.appendChild(el("div","credit",'Озвучка: <a href="https://github.com/snakers4/silero-models" target="_blank" rel="noopener">Silero TTS</a>, голос «Айдар». Только некоммерческое использование, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.'));
 })();
