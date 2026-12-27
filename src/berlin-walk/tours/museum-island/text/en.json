@@ -1,0 +1,171 @@
+{
+ "tour": {
+  "title": "Museum Island from the outside",
+  "theme": "Five museums in a hundred years: built by kings, broken by war, repaired in plain sight.",
+  "start": "Lustgarten, by the fountain (U5 Museumsinsel)",
+  "end": "Bode-Museum",
+  "finishTitle": "Finish: Bode-Museum",
+  "finishSub": "Food and S-Bahn around Hackescher Markt and Oranienburger Straße",
+  "finishName": "Bode-Museum",
+  "credit": ""
+ },
+ "stops": {
+  "1": {"title": "Lustgarten", "sub": "A lawn with five careers", "short": "Lustgarten", "walk": ""},
+  "2": {"title": "Altes Museum", "sub": "The first public museum in Prussia", "short": "Altes Museum", "walk": ""},
+  "3": {"title": "Kolonnadenhof", "sub": "The courtyard and the Alte Nationalgalerie", "short": "Kolonnadenhof", "walk": ""},
+  "4": {"title": "Neues Museum", "sub": "Sixty years a ruin", "short": "Neues Museum", "walk": ""},
+  "5": {"title": "James-Simon-Galerie", "sub": "The front door, and the man it is named after", "short": "James-Simon-Galerie", "walk": ""},
+  "6": {"title": "Pergamonmuseum", "sub": "Seen across the canal", "short": "Pergamonmuseum", "walk": ""},
+  "7": {"title": "Bode-Museum", "sub": "The tip of the island", "short": "Bode-Museum", "walk": ""}
+ },
+ "rec": {
+  "intro": {
+   "title": "Welcome to the island",
+   "text": "Hi, and welcome to Museum Island. Quick warning before we start: we are not going inside a single museum today. I know. Stay with me.\nHere is the deal. On this small tip of an island in the river Spree, Prussia built five museums in exactly one hundred years, from eighteen thirty to nineteen thirty. Then came the war, and in nineteen forty-five most of it was bombed, burned or shot at. Then came decades of repair. One of these buildings stood here as a ruin for more than sixty years.\nAll of that is written on the outside of these buildings, if you know where to look. That is what this walk is for.\nIt is about one kilometre, and it takes around forty-five minutes. I start talking by myself when you reach a spot. When I finish at a stop, take your time, and tap “Let’s move on” when you are ready. We end by the river, close to food. Let’s go."
+  },
+  "lust": {
+   "title": "Lustgarten: a lawn with a past",
+   "text": "Stand by the fountain and face the long row of columns. That is the Altes Museum, and we will get to it in a minute. The cathedral with the big dome is on your right. Behind you, across the road, is the rebuilt royal palace.\nYou are standing in the Lustgarten, the Pleasure Garden, and this patch of grass has had more careers than most people.\nIn fifteen seventy-three it started out as the palace’s kitchen garden: fruit, herbs, and a little later potatoes, back when a potato was an exotic novelty. Then it got an upgrade into a proper show-off garden, with fountains, statues and an orangery.\nThen came the king they called the Soldier King. In seventeen thirteen he looked at all those flowers, saw wasted space, and had the whole thing covered in sand so his troops could drill on it. Grass was not allowed back until seventeen ninety.\nWhen the museum went up, the garden was redesigned to go with it, with lawns and a tall fountain.\nThe twentieth century was rougher. In the nineteen twenties, political rallies filled this square. The Nazis paved it over completely, so that they could march here.\nIn nineteen forty-two a resistance group of young Jewish Berliners, led by Herbert Baum, set fire to a Nazi propaganda exhibition on this spot. Many of them were executed for it. A memorial stone to the group stands at the corner of the garden, toward the cathedral.\nAfter the war, East Germany used the square for its own parades. The lawn you see today is a redesign from after reunification.\nSo: vegetable patch, royal showpiece, drill ground, parade square, and now a place to lie in the sun. Honestly, the best version yet."
+  },
+  "a1": {
+   "title": "To the Altes Museum",
+   "hint": "Walk to the columns. Stop at the foot of the steps.",
+   "text": "Walk toward the columns. On the way you will pass a gigantic stone bowl. You cannot miss it. I will tell you about it when you get there."
+  },
+  "bowl": {
+   "title": "The granite bowl",
+   "hint": "Carry on to the foot of the steps.",
+   "text": "See the huge stone bowl in front of the steps? It was carved from one single block of granite, a boulder the Ice Age left behind in the hills east of Berlin. It weighs around seventy tonnes and it is almost seven metres across. In eighteen twenty-eight it arrived here by barge.\nIt was meant to stand inside the museum, under the dome. The story goes that the king kept asking for a bigger one, until it was too big for the room. So the architect did the only sensible thing and left it outside.\nBerliners promptly named it the soup bowl.\nThe Nazis hauled it away, because it was in the way of their parades. It only came back to this spot in nineteen eighty-one. Now walk on to the foot of the steps."
+  },
+  "altes": {
+   "title": "Altes Museum: art for everyone",
+   "text": "You are at the Altes Museum, which simply means the Old Museum. When it opened, on the third of August eighteen thirty, it was just called the Museum, because there was no other.\nAnd that was the radical part. Until then, the king’s art hung in the king’s palaces, for the king’s guests. This was the first public museum in Prussia: the royal collection, shown to ordinary people.\nThe architect was Karl Friedrich Schinkel, and he made the building say that out loud. Look at the columns. Eighteen of them, in one long row. A front like that used to be reserved for the buildings of rulers. Schinkel gave it to a house that anyone could walk into. And he set it directly opposite the royal palace, across the garden, like an equal.\nNow look at the inscription above the columns. It is Latin, and it says: Friedrich Wilhelm the Third dedicated this museum to the study of all antiquities and the free arts, eighteen twenty-eight. Yes, eighteen twenty-eight. The doors opened two years later. Even Prussia ran late.\nBehind the columns, in the middle of the building, there is a round hall modelled on the Pantheon in Rome. From out here you cannot see its dome at all. It is hidden inside that plain box on the roof.\nThe war left the building badly damaged. It was rebuilt, and reopened in nineteen sixty-six."
+  },
+  "riders": {
+   "title": "The two riders on the steps",
+   "text": "Before you leave, look at the two bronze groups on either side of the steps.\nOn the right, a woman on a rearing horse. She is an Amazon, a warrior from Greek myth. A big cat has jumped at her horse, and she is about to answer with a spear. The sculptor was August Kiss, and this piece made him famous. A copy of it was one of the star exhibits at the Great Exhibition in London in eighteen fifty-one, which was seen by more than six million people.\nOn the left, the same plot, about twenty years later: a rider, a horse, and this time a lion, already on its back and about to lose. That one is the Lion Fighter, by Albert Wolff.\nSo, on both sides of the door to Prussia’s temple of calm, classical beauty: absolute carnage. Nobody here is having a good day. Least of all the cats.\nCopies of both groups ended up outside the art museum in Philadelphia.\nKeep these two in mind. In a few minutes, in the courtyard behind this building, you will meet another Amazon and another lion. They are a lot calmer. When you are ready, tap “Let’s move on”."
+  },
+  "b1": {
+   "title": "Around the museum",
+   "hint": "To the right-hand end of the museum, then left into the lane beside the cathedral.",
+   "text": "Facing the museum, walk to its right-hand end. There, turn left into the lane that runs between the museum and the cathedral. Keep the museum wall on your left."
+  },
+  "dom": {
+   "title": "The cathedral",
+   "hint": "Straight on, museum wall on your left.",
+   "text": "On your right now: Berlin Cathedral. It looks ancient. It is not. It was finished in nineteen oh five, as the court church of the Hohenzollern, the family of the Prussian kings and German emperors. Under its floor is their crypt, with more than ninety coffins from four centuries.\nIn May nineteen forty-four a bomb set the top of the dome on fire. The burning lantern crashed down through the dome, through the floor of the church, and landed among the coffins.\nThe dome you see is the repaired one. It is lower than the original. The church was not reconsecrated until nineteen ninety-three."
+  },
+  "lawn": {
+   "title": "The missing wing",
+   "hint": "Ahead: the row of columns across the street.",
+   "text": "Still on your right: once you are past the cathedral there is a stretch of open lawn. A whole wing of the cathedral used to stand there, the memorial church. It was pulled down in nineteen seventy-five, when the rebuilding of the cathedral began.\nAhead of you, across the street, is a long row of columns. Behind it is the courtyard we are heading for."
+  },
+  "b4": {
+   "title": "Into the courtyard",
+   "hint": "Cross the street, go through the opening in the columns, walk to the fountain.",
+   "text": "At the corner, cross the street. A little to your right there is an opening in the row of columns. Go through it, and walk to the fountain in the middle of the courtyard."
+  },
+  "kolonn": {
+   "title": "The courtyard and the temple",
+   "text": "Welcome to the Kolonnadenhof, the colonnade courtyard. Stand by the fountain and face the building that looks like a Greek temple on a very tall base.\nThis is where the island became an island of museums. In eighteen forty-one, when only the Altes Museum was standing, King Friedrich Wilhelm the Fourth gave an order: the whole island behind the museum was to be turned into, and I quote, a sanctuary for art and science. He was a king who liked to sketch buildings himself, and the rows of columns all around you were his wish too.\nThe temple in front of you is the Alte Nationalgalerie, the Old National Gallery. The king sketched the idea for it. He did not live to see it. It was built between eighteen sixty-seven and eighteen seventy-six, after a Berlin banker left his paintings to the crown and they needed a home.\nRead the big letters on the front: Der deutschen Kunst. To German art. And then a year in Roman numerals: eighteen seventy-one. Fun detail: nothing happened to this building in eighteen seventy-one. That is the year the German Empire was founded. They stamped the empire’s birthday on an art museum that was not even finished yet.\nAnd the man on the horse, halfway up the stairs? That is Friedrich Wilhelm the Fourth himself. The one who had the idea gets the best seat in the house."
+  },
+  "bronzes": {
+   "title": "Bronze company",
+   "text": "Stay by the fountain for a moment, because this courtyard is also an open-air sculpture gallery. Eleven bronzes from the National Gallery’s collection stand around you. They do get moved now and then, so treat my directions as a treasure hunt. Every piece has a label.\nFacing the temple, look left, toward the long museum building. Quite close to you there should be a lion. Just a lion, standing. The sculptor, August Gaul, spent his days at the Berlin zoo studying animals, and in nineteen oh four he made a lion that is not a symbol of anything and is not fighting anybody. After the mess on the museum steps, this one finally gets to relax.\nFurther over on that side: a young woman riding bareback, holding an axe, completely calm. This is the other Amazon I promised you, by Louis Tuaillon. She was the surprise hit of a Berlin art show in eighteen ninety-five, exactly because she is not doing anything dramatic. The museum calls her the epitome of self-control.\nBeyond her, a man is strangling a lion with his bare hands. That is Hercules. Lion number three of the day.\nOn the other side of the courtyard, to your right, look for a centaur politely helping a very well-dressed lady climb onto his back. And somewhere near him, a washerwoman by Renoir. Yes, that Renoir, the painter.\nTake a few minutes and wander. When you have had enough, tap “Let’s move on”."
+  },
+  "c1": {
+   "title": "To the Neues Museum",
+   "hint": "Face the temple, turn left, walk to the long building behind the columns.",
+   "text": "Face the temple, then turn left. The long building behind the row of columns is the Neues Museum. Walk over and stop in front of it."
+  },
+  "neues": {
+   "title": "Neues Museum: the ruin that stayed",
+   "text": "This is the Neues Museum, the New Museum. New in eighteen fifty-five, that is. It was the second museum on the island, built by Friedrich August Stüler, a pupil of Schinkel.\nIn the war this building was hit very hard. Bombs in nineteen forty-three and nineteen forty-five brought down whole sections of it. The great staircase was destroyed. Rooms burned out.\nAnd then, for a very long time, nothing happened. The other museums were repaired. This one was left as it was. For more than sixty years, parts of the inside stood open to the rain and the snow. East Germany planned more than once to tear it down, and only decided in nineteen eighty-five to save it.\nThe rebuilding finally ran from two thousand three to two thousand nine, under the British architect David Chipperfield. And he made a choice you can see from here. He did not rebuild it to look like eighteen fifty-five. He did not replace it with glass and steel either. He kept every piece that had survived, scars included, and filled the gaps with plain new brick that does not pretend to be old. The new, as he put it, reflects the lost without imitating it.\nSo this is a building that wears its own history on its skin: what was built, what was broken, and what was added.\nInside, in a domed hall, is its most famous resident: the bust of Queen Nefertiti. You will meet the man who paid for her at the next stop."
+  },
+  "d1": {
+   "title": "Along the columns",
+   "hint": "Museum on your right, back to the street.",
+   "text": "Turn so that the museum is on your right, and walk along its columns back toward the street."
+  },
+  "scars": {
+   "title": "Look at the stone",
+   "hint": "Straight on to the street, then right.",
+   "text": "As you walk, look closely at the columns and the walls. This row of columns came through the war almost complete, so most of what you are passing is the original stone from the eighteen fifties. Where you spot pits and chipped edges, nobody forgot to fix them. Leaving the damage visible was the whole point."
+  },
+  "d3": {
+   "title": "The white staircase",
+   "hint": "Right along the street, to the wide white steps.",
+   "text": "At the street, turn right. On your right you will pass a narrow new courtyard. Look into it as you go by: part of the museum wall in there is plain new brick. That is one of the sections that had to be built again from nothing. Stop at the foot of the wide white staircase."
+  },
+  "galerie": {
+   "title": "James-Simon-Galerie: the front door",
+   "text": "You are at the foot of the newest building on the island, and according to the people who run it, the last one. When it opened in twenty nineteen, the head of the foundation behind the museums said: we will not be opening any more new buildings here.\nIt is called the James-Simon-Galerie, and its job is simple. It is the front door. Tickets, cloakrooms, a café, and passages into the museums behind it, so that the crowds do not all have to squeeze through nineteenth-century entrances.\nThe architect is David Chipperfield again. Look at the columns: very tall, very thin, and a lot of them. They are his answer to the old colonnades you just walked along. The same idea, in a modern accent.\nBuilding here was a nightmare, by the way. Under this spot, firm ground lies up to forty metres down. Before anything could go up, about twelve hundred piles had to go in.\nThe big staircase is public. You are welcome to climb it. The terrace at the top looks out over the canal."
+  },
+  "simon": {
+   "title": "The man called James Simon",
+   "text": "Now, the name on the building.\nJames Simon was a Berlin businessman, born in eighteen fifty-one, who made his fortune trading cotton. He was Jewish, he was very rich, and he gave a great deal of it away. A third of his income went to social causes, year after year.\nAnd he loved the museums. He paid for excavations in Egypt, and to the society that dug in Babylon he gave more money than the emperor did. One of the digs he paid for found the bust of Nefertiti. He gave it to the museum. In all, he donated more than ten thousand objects. The museums call him the most important patron in their history.\nHe died in nineteen thirty-two.\nFrom nineteen thirty-eight, objects given by Jewish donors were labelled only with the word gift. No names. In nineteen thirty-nine, Simon’s collection was removed from the cabinet where it had been shown for thirty-five years. His family was forced to leave the country. After the war, his name stayed largely forgotten.\nWhen this building opened in twenty nineteen, around two dozen of his descendants travelled from the United States to be here.\nSo this is more than an entrance. It is the island finally saying thank you, with his name on the door."
+  },
+  "e1": {
+   "title": "Over the canal",
+   "hint": "Along the street, away from the cathedral, over the bridge. Then right, along the water.",
+   "text": "With the cathedral behind you, walk along the street and cross the bridge over the canal. On the other side, turn right and follow the water."
+  },
+  "iron": {
+   "title": "The Iron Bridge",
+   "hint": "Over the bridge, then right along the water.",
+   "text": "You are on the Eiserne Brücke, the Iron Bridge. Have a look at it. Stone. The name comes from an early cast-iron bridge that stood here in the seventeen nineties. That one turned out to be too brittle and was replaced, but nobody updated the name. Today’s bridge is steel on the inside and stone on the outside, so technically it is a little bit iron again.\nLook to your right. From here you see the gallery from the water side: a wall of white columns on a tall stone base, standing straight in the canal."
+  },
+  "canal": {
+   "title": "Along the Kupfergraben",
+   "hint": "Follow the water. The island stays on your right.",
+   "text": "This canal is the Kupfergraben, the narrow arm of the river Spree. It is what makes the island an island. From now on the water and the museums stay on your right.\nThere is no path on the island side here. The buildings stand with their feet in the water, so the best view is from this bank. Just keep following the canal."
+  },
+  "pergamon": {
+   "title": "Pergamonmuseum: a museum built around buildings",
+   "text": "Stop here and look across the water. Behind the fences and the cranes is the Pergamonmuseum, the youngest of the five. It opened in nineteen thirty, exactly one hundred years after the first museum, and that completed the island.\nThe older museums were built for statues and paintings. This one was built for architecture. Its halls were designed around enormous things brought to Berlin from excavations: the Pergamon Altar, a Roman market gate from the city of Miletus, and the blue Ishtar Gate of Babylon. Whole structures, put back together indoors. The building had to be this big because its exhibits are buildings.\nIt was not a smooth project. A first, smaller Pergamon museum on this spot had to be demolished after a short time, because the ground gave way under it. The second attempt took twenty years, through a world war and hard times, and its architect, Alfred Messel, died before building even began.\nMessel had planned four wings. Only three were built. The fourth, on the water side, is being added now, about a century late.\nIn nineteen forty-five the museum was badly damaged, and the reliefs of the Pergamon Altar were taken to the Soviet Union. They came back at the end of the nineteen fifties.\nWhat you are looking at is a renovation that started in twenty thirteen and comes in two halves. The part with the Ishtar Gate will stay closed for years to come. Patience is a Berlin virtue."
+  },
+  "f1": {
+   "title": "To the railway",
+   "hint": "Same direction, water on your right, to the railway bridge.",
+   "text": "Keep going the same way, with the water on your right, toward the railway bridge ahead."
+  },
+  "rail": {
+   "title": "The railway came first",
+   "hint": "Under the railway, then on to the stone bridge.",
+   "text": "You are about to walk under the Stadtbahn, Berlin’s city railway. Trains have crossed the island on this viaduct since eighteen eighty-two.\nDo the maths. That is twenty-two years before the museum on the far side of the tracks, and almost fifty before the one you just looked at. So nobody drove a railway through Museum Island. The railway was here first, and the museums were fitted in around it, one on each side.\nRemember these tracks, by the way. They are about to matter."
+  },
+  "f3": {
+   "title": "Onto the bridge",
+   "hint": "Turn right onto the stone bridge. Stop in front of the domed building.",
+   "text": "Here, turn right onto the stone bridge. The building with the dome at the end of it is our last stop. Walk onto the forecourt in front of its entrance."
+  },
+  "bode": {
+   "title": "Bode-Museum: the castle on the water",
+   "text": "You have reached the tip of the island. Here the canal you followed and the main river come back together, and right on the point, like a castle set on a lake, stands the Bode-Museum.\nThe plot is an awkward triangle, squeezed between two arms of the river and the railway. The architect, Ernst von Ihne, hid that completely. He rounded the front, put a dome on it, and let the walls rise straight out of the water, so the whole thing looks as if it had always been meant to stand exactly here.\nIt opened in nineteen oh four under a different name: the Kaiser-Friedrich-Museum, after an emperor. The emperor’s name did not survive East Germany, which had little use for emperors. In nineteen fifty-six the museum was renamed after the man who had actually created it: Wilhelm von Bode, who ran Berlin’s collections for decades.\nBode’s big idea is still inside. Before him, museums kept paintings in one place and sculpture in another. Here, for the first time, they were shown side by side, as equals, so that you would see a period and not a category.\nEven the bridge you just crossed has a war story. It has two halves. The far half, over the main river, was blown up in nineteen forty-five and replaced by a makeshift steel bridge that lasted for decades. The bridge you see only came back in two thousand six, the same year the museum reopened after a full restoration."
+  },
+  "coin": {
+   "title": "The hundred-kilo coin",
+   "text": "One last story, and it is a heist.\nThis museum holds Berlin’s coin collection. In twenty seventeen, its most outrageous exhibit was a Canadian gold coin called the Big Maple Leaf. Face value: one million dollars. Weight: one hundred kilograms. Half a metre across, almost pure gold, worth well over three million euros.\nIn the early hours of the twenty-seventh of March twenty seventeen, thieves came along the railway tracks, the ones you just walked under. Right beside the museum, they climbed in through a window. Not just any window. A window in a staff changing room, which had been broken for years and, because it was broken, had been taken off the alarm.\nThey smashed the display case, and got the coin out the same way they had come in, with a roller board and a wheelbarrow. The police later found a ladder up on the tracks.\nThree young men were convicted in twenty twenty. One of them had worked at the museum as a guard.\nThe coin was never found. Prosecutors say it was almost certainly cut up and melted down, which was the plan from the start. A hundred kilos of gold, gone through a broken window."
+  },
+  "outro": {
+   "title": "That was the island",
+   "text": "And that is Museum Island from the outside. You started at a museum from eighteen thirty, you are standing at one from nineteen oh four, and in between you walked past a century of kings showing off, one war, and seventy years of putting things back together. Some of it is still not finished. That is very Berlin.\nIf you are hungry: cross the other half of this bridge, away from the island. Straight ahead is Monbijoupark, and the streets beyond it, around Oranienburger Straße and Hackescher Markt, are full of places to eat. The S-Bahn stops at Hackescher Markt and at Oranienburger Straße, both less than ten minutes on foot.\nThanks for walking with me. Now go and see one of them from the inside."
+  },
+  "s_piles": {
+   "title": "Built on a swamp",
+   "text": "While you walk, a word about what is under your feet. This end of the island used to be marshland. To build the Altes Museum, they first had to drive about three thousand pine trunks into the ground, and the building stands on those. Nearly two hundred years later, the newest building on the island had the same problem, and stands on about twelve hundred piles of its own. A whole island of grand stone temples, on stilts."
+  },
+  "s_hegel": {
+   "title": "Philosophy and physics",
+   "text": "A little local gossip while you walk. The quiet street along this canal has had some serious neighbours. The philosopher Hegel lived here for the last twelve years of his life, until eighteen thirty-one. His house is gone, destroyed in the war, and the plaque for him hangs on the house next door, which is regularly mistaken for his. A few doors along, Germany’s first society of physicists was founded in eighteen forty-two. So: big thoughts on this side of the water, big treasures on the other."
+  },
+  "s_promenade": {
+   "title": "The plan underground",
+   "text": "Here is something you will not see today, because it is not finished. The plan for the island is to link the museums below ground, with a long passage called the Archaeological Promenade. One day you should be able to walk from one museum to the next without stepping outside. A new footbridge over this canal is part of the same project. The building work is scheduled to run well into the twenty thirties."
+  },
+  "s_last": {
+   "title": "Why it is World Heritage",
+   "text": "Since nineteen ninety-nine the whole island has been a UNESCO World Heritage site. Not because of one treasure inside, but because of the buildings together: five museums, built one after another over a century, each showing what its own generation thought a museum should be. And behind all of them is one idea from the age of Enlightenment that we now take for granted. Great art should not be locked away in a palace. It should be somewhere anybody can walk in."
+  }
+ }
+}

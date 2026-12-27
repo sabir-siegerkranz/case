@@ -866,6 +866,7 @@ a.pk-card:active{transform:scale(.99)}
 .pk-start{font-size:13px;color:var(--muted);margin-top:3px}
 .pk-go{display:inline-block;margin-top:11px;background:var(--accent);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
 #pkMsg{color:var(--muted);font-size:14px}
+a.pk-sim{display:block;margin:-4px 6px 18px;font-size:13.5px;font-weight:600;color:var(--accent)}
 .tours-link{margin:2px 6px 10px;font-size:14px;font-weight:600;color:var(--accent)}
 </style>
 </head>
@@ -942,7 +943,7 @@ a.pk-card:active{transform:scale(.99)}
 //# sourceMappingURL=leaflet.js.map
 </script>
 <script>
-window.TOURS = [{"id": "classic-ru", "lang": "ru", "title": "Классический маршрут", "theme": "От Александерплац до Потсдамской площади: весь исторический центр за одну прогулку", "start": "Александерплац, Часы мира", "end": "Потсдамская площадь", "min": 77, "km": 4.8, "stops": 6, "file": "berlin-walk-tours/classic-ru.ru.js?v=0f8a1cf8", "order": 100}];
+window.TOURS = [{"id": "museum-island", "lang": "en", "title": "Museum Island from the outside", "theme": "Five museums in a hundred years: built by kings, broken by war, repaired in plain sight.", "start": "Lustgarten, by the fountain (U5 Museumsinsel)", "end": "Bode-Museum", "min": 27, "km": 1.0, "stops": 7, "file": "berlin-walk-tours/museum-island.en.js?v=e4e59e4d", "order": 10}, {"id": "classic-ru", "lang": "ru", "title": "Классический маршрут", "theme": "От Александерплац до Потсдамской площади: весь исторический центр за одну прогулку", "start": "Александерплац, Часы мира", "end": "Потсдамская площадь", "min": 77, "km": 4.8, "stops": 6, "file": "berlin-walk-tours/classic-ru.ru.js?v=78d552b3", "order": 100}];
 </script>
 <script>
 (function(){
@@ -955,6 +956,7 @@ function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+
 function plural(n,a,b,c){ var m=n%100, k=n%10; return (m>10&&m<20)?c:(k===1?a:(k>=2&&k<=4?b:c)) }
 var STR={
 ru:{
+  simLink:"Послушать дома: точка сама идёт по маршруту ➜", simMeta:"прогулка из дома", simNote:"Прогулка из дома: точка идёт по маршруту сама, записи включаются как на улице.",
   app:"Берлин пешком", choose:"Выберите экскурсию", open:"Открыть ➜", allTours:"← Все экскурсии",
   cardMeta:function(min,km,n){ return min+" мин · "+String(km).replace(".",",")+" км · "+n+" "+plural(n,"остановка","остановки","остановок") },
   cardStart:function(s){ return "Старт: "+s },
@@ -1002,6 +1004,7 @@ ru:{
   reset:"Сбросить отметки «прослушано»", resetNote:" (рассказы в пути снова пойдут с первого)."
 },
 en:{
+  simLink:"Try it from home: the dot walks the route for you ➜", simMeta:"walk from home", simNote:"Walk from home: the dot follows the route by itself and the recordings start as they would outside.",
   app:"Berlin on foot", choose:"Choose a tour", open:"Open ➜", allTours:"← All tours",
   cardMeta:function(min,km,n){ return min+" min · "+km+" km · "+n+(n===1?" stop":" stops") },
   cardStart:function(s){ return "Start: "+s },
@@ -1063,6 +1066,7 @@ function showPicker(msg){
     a.querySelector(".pk-theme").textContent=t.theme; a.querySelector(".pk-meta").textContent=S.cardMeta(t.min,t.km,t.stops);
     a.querySelector(".pk-start").textContent=t.start?S.cardStart(t.start):""; a.querySelector(".pk-go").textContent=S.open;
     box.appendChild(a);
+    var b=el("a","pk-sim"); b.href=tourUrl(t)+"&sim=1"; b.lang=t.lang; b.textContent=S.simLink; box.appendChild(b);
   });
   $("#pkSub").textContent=subs.join(" · "); $("#pkMsg").textContent=msg||"";
   document.body.classList.add("pick");
@@ -1099,7 +1103,7 @@ var heard={}, played={};
 var HKEY=DATA.heardKey;
 try{ var _m=JSON.parse(localStorage.getItem(HKEY)||"{}"); heard=_m.h||{}; played=_m.p||{} }catch(e){}
 function saveHeard(){ try{ localStorage.setItem(HKEY,JSON.stringify({h:heard,p:played})) }catch(e){} }
-$("#meta").textContent = T.meta(DATA.stops.length,DATA.km);
+$("#meta").textContent = SIM ? T.simMeta : T.meta(DATA.stops.length,DATA.km);
 
 /* ---------- карта ---------- */
 var map=L.map("map",{zoomControl:true,attributionControl:true,tap:true,zoomSnap:0.5}).setView([52.5150,13.3990],15);
@@ -1269,6 +1273,29 @@ DATA.stops.forEach(function(s){
 })();
 
 /* ---------- где я: точка + направление ---------- */
+/* ---------- прогулка из дома (?sim=1): точка сама идёт по маршруту, гид работает так же, как на улице ---------- */
+var SIM=!!Q.sim, GEO=navigator.geolocation;
+if(SIM) GEO=(function(){
+  var g=DATA.guided, K=111320, KX=K*Math.cos(52.51*Math.PI/180), cum=[0], s=0, timer=null, goIn=0;
+  for(var i=1;i<g.length;i++) cum.push(cum[i-1]+Math.hypot((g[i][0]-g[i-1][0])*K,(g[i][1]-g[i-1][1])*KX));
+  function at(m){ for(var i=1;i<g.length;i++) if(m<=cum[i]){ var L=cum[i]-cum[i-1], t=L?(m-cum[i-1])/L:0; return [g[i-1][0]+(g[i][0]-g[i-1][0])*t, g[i-1][1]+(g[i][1]-g[i-1][1])*t] } return g[g.length-1] }
+  return {
+    watchPosition:function(ok){
+      timer=setInterval(function(){
+        var playing=cur!==null && !aud.paused && !aud.ended, held=cur!==null && aud.paused && !aud.ended, v=0;
+        if(guide && !held){
+          if(waiting!==null){ if(++goIn>=4){ goIn=0; btnGo.onclick() } }     // «Идём дальше» нажимается само через несколько секунд
+          else { goIn=0; var k=playing?kindOf(cur):"";
+            v = !playing ? 2.5 : (k==="stop"||k==="intro") ? 0 : k==="story" ? 0.7 : 1.3 }   // у остановки стоим и слушаем, в тишине идём быстрее
+        }
+        s=Math.min(s+v,cum[cum.length-1]); var p=at(s);
+        ok({coords:{latitude:p[0],longitude:p[1],accuracy:8,heading:null,speed:v}});
+      },1000);
+      return 1;
+    },
+    clearWatch:function(){ clearInterval(timer); timer=null }
+  };
+})();
 var watchId=null, meMarker=null, meCircle=null, meCone=null, follow=false, heading=null, lastCompass=0, compassOn=false;
 var btnLoc=$("#bLoc"), note=$("#mapnote");
 function showNote(t,ms){note.textContent=t;note.style.display="block"; if(ms) setTimeout(function(){note.style.display="none"},ms)}
@@ -1302,7 +1329,7 @@ function startCompass(){
 }
 function stopTracking(){
   guideOff();
-  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
+  if(watchId!==null){GEO.clearWatch(watchId);watchId=null}
   window.removeEventListener("deviceorientation",onOrient,true); window.removeEventListener("deviceorientationabsolute",onOrient,true); compassOn=false;
   if(meMarker){map.removeLayer(meMarker);map.removeLayer(meCircle);meMarker=meCircle=meCone=null}
   heading=null; follow=false; btnLoc.classList.remove("on","dim");
@@ -1314,9 +1341,9 @@ btnLoc.onclick=function(){
     return;
   }
   startCompass(); // iOS: запрос разрешения должен идти прямо из нажатия
-  if(!navigator.geolocation){showNote(T.noGeo,5000);return}
+  if(!GEO){showNote(T.noGeo,5000);return}
   var first=true; follow=true; btnLoc.classList.add("on");
-  watchId=navigator.geolocation.watchPosition(function(p){
+  watchId=GEO.watchPosition(function(p){
     var ll=[p.coords.latitude,p.coords.longitude];
     if(!meMarker){
       meMarker=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="me-wrap"><div class="cone"></div><div class="dot"></div></div>',iconSize:[90,90],iconAnchor:[45,45]}),zIndexOffset:2000,interactive:false}).addTo(map);
@@ -1367,6 +1394,9 @@ btnGuide.onclick=function(){
   showHint(T.locating);
   keepAwake();
   prefetch();
+  // приветствие экскурсии звучит первым, если экскурсия так настроена
+  if(DATA.introAtStart && (SIM || !heard[DATA.intro.id]) && cur===null) play(DATA.intro.id,true);
+  if(SIM) showNote(T.simNote,9000);
   renderNow();
 };
 function isIdle(){ return cur===null || aud.paused || aud.ended }

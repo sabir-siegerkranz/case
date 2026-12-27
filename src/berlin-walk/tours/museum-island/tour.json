@@ -1,0 +1,51 @@
+{
+ "id": "museum-island",
+ "langs": ["en"],
+ "pickerOrder": 10,
+ "intro": "intro",
+ "introAtStart": true,
+ "legOrder": ["lust_altes", "altes_kolonn", "kolonn_neues", "neues_simon", "simon_pergamon", "pergamon_bode"],
+ "stops": [
+  {"n": 1, "lat": 52.51866, "lng": 13.39959, "chapters": [{"id": "lust", "lat": 52.51866, "lng": 13.39959}]},
+  {"n": 2, "lat": 52.5192, "lng": 13.39906, "chapters": [{"id": "altes", "lat": 52.5192, "lng": 13.39906}, {"id": "riders", "lat": 52.5192, "lng": 13.39906}]},
+  {"n": 3, "lat": 52.5205, "lng": 13.39874, "chapters": [{"id": "kolonn", "lat": 52.5205, "lng": 13.39874}, {"id": "bronzes", "lat": 52.5205, "lng": 13.39874}]},
+  {"n": 4, "lat": 52.52035, "lng": 13.39843, "chapters": [{"id": "neues", "lat": 52.52035, "lng": 13.39843}]},
+  {"n": 5, "lat": 52.51961, "lng": 13.39756, "chapters": [{"id": "galerie", "lat": 52.51961, "lng": 13.39756}, {"id": "simon", "lat": 52.51961, "lng": 13.39756}]},
+  {"n": 6, "lat": 52.52036, "lng": 13.39535, "chapters": [{"id": "pergamon", "lat": 52.52036, "lng": 13.39535}]},
+  {"n": 7, "lat": 52.52202, "lng": 13.39405, "chapters": [{"id": "bode", "lat": 52.52202, "lng": 13.39405}, {"id": "coin", "lat": 52.52202, "lng": 13.39405}, {"id": "outro", "lat": 52.52202, "lng": 13.39405}]}
+ ],
+ "arrive": {
+  "altes": "lust_altes", "riders": "lust_altes",
+  "kolonn": "altes_kolonn", "bronzes": "altes_kolonn",
+  "neues": "kolonn_neues",
+  "galerie": "neues_simon", "simon": "neues_simon",
+  "pergamon": "simon_pergamon",
+  "bode": "pergamon_bode", "coin": "pergamon_bode", "outro": "pergamon_bode"
+ },
+ "hints": {
+  "a1": {"leg": "lust_altes", "at": 0, "radius": 35, "depart": true},
+  "bowl": {"leg": "lust_altes", "at": 40, "radius": 22, "depart": false},
+  "b1": {"leg": "altes_kolonn", "at": 0, "radius": 35, "depart": true},
+  "dom": {"leg": "altes_kolonn", "at": 80, "radius": 20, "depart": false},
+  "lawn": {"leg": "altes_kolonn", "at": 125, "radius": 20, "depart": false},
+  "b4": {"leg": "altes_kolonn", "at": 150, "radius": 18, "depart": false},
+  "c1": {"leg": "kolonn_neues", "at": 0, "radius": 35, "depart": true},
+  "d1": {"leg": "neues_simon", "at": 0, "radius": 35, "depart": true},
+  "scars": {"leg": "neues_simon", "at": 40, "radius": 20, "depart": false},
+  "d3": {"leg": "neues_simon", "at": 92, "radius": 20, "depart": false},
+  "e1": {"leg": "simon_pergamon", "at": 0, "radius": 35, "depart": true},
+  "iron": {"leg": "simon_pergamon", "at": 50, "radius": 20, "depart": false},
+  "canal": {"leg": "simon_pergamon", "at": 150, "radius": 25, "depart": false},
+  "f1": {"leg": "pergamon_bode", "at": 0, "radius": 35, "depart": true},
+  "rail": {"leg": "pergamon_bode", "at": 62, "radius": 25, "depart": false},
+  "f3": {"leg": "pergamon_bode", "at": 215, "radius": 22, "depart": false}
+ },
+ "order": ["lust", "a1", "bowl", "altes", "riders", "b1", "dom", "lawn", "b4", "kolonn", "bronzes", "c1", "neues",
+           "d1", "scars", "d3", "galerie", "simon", "e1", "iron", "canal", "pergamon", "f1", "rail", "f3", "bode", "coin", "outro"],
+ "stories": {
+  "altes_kolonn": ["s_piles"],
+  "simon_pergamon": ["s_hegel", "s_promenade"],
+  "pergamon_bode": ["s_last"]
+ },
+ "finish": {"badge": "🏁"}
+}
