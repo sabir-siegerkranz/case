@@ -59,12 +59,38 @@ def build_tour(tid, lang):
             at -= s
         return g[-1]
 
+    # pictures shown while a recording plays: "slides" in the text file, each tied to a phrase of the narration
+    img_dir = os.path.join(TOURS_DIR, tid, "images"); pics = {}
+    credits = {m["file"]: m for m in (load(img_dir, "manifest.json") if os.path.exists(os.path.join(img_dir, "manifest.json")) else [])}
+
+    def slides(rid, d):
+        out = []; body = rec[rid]["text"]
+        marks_path = os.path.join(adir, rid + ".marks.json")
+        marks = json.load(open(marks_path, encoding="utf-8")) if os.path.exists(marks_path) else None
+        for s in rec[rid].get("slides", []):
+            pos = body.find(s["at"]); assert pos >= 0, "slide phrase not in text of %s: %s" % (rid, s["at"])
+            t = None
+            if marks:      # start of the sentence that contains the phrase, as measured at synthesis
+                for start, sent in marks:
+                    if s["at"][:25] in sent: t = start; break
+            if t is None: t = d * pos / max(1, len(body))      # fallback: position in the text
+            if not s.get("img"):      # a slide without a picture takes the picture away
+                out.append({"t": round(max(0, t - 0.4), 1), "hide": True}); continue
+            src = os.path.join(img_dir, s["img"]); raw = open(src, "rb").read()
+            pics[s["img"]] = src; m = credits.get(s["img"], {})
+            out.append({"t": round(max(0, t - 0.4), 1), "src": "berlin-walk-img/%s/%s?v=%s" % (tid, s["img"], hashlib.sha1(raw).hexdigest()[:8]),
+                        "cap": s.get("caption", ""), "credit": m.get("credit", "")})
+        return sorted(out, key=lambda x: x["t"])
+
     iid = tour["intro"]
     intro = {"id": iid, "title": rec[iid]["title"], "dur": dur(iid)}
     stops = []
     for s in tour["stops"]:
         st = text["stops"][str(s["n"])]
         chs = [{"id": c["id"], "title": rec[c["id"]]["title"], "lat": c["lat"], "lng": c["lng"], "dur": dur(c["id"])} for c in s["chapters"]]
+        for c in chs:
+            sl = slides(c["id"], c["dur"])
+            if sl: c["slides"] = sl
         stops.append({"n": s["n"], "title": st["title"], "sub": st.get("sub", ""), "lat": s["lat"], "lng": s["lng"],
                       "walk": st.get("walk", ""), "chapters": chs, "short": st["short"]})
     byid = {c["id"]: (st, c) for st in stops for c in st["chapters"]}
@@ -78,6 +104,8 @@ def build_tour(tid, lang):
         la, lo = point(m["leg"], m["at"])
         c = {"id": wid, "title": rec[wid]["title"], "lat": la, "lng": lo, "radius": m["radius"], "walk": True,
              "depart": m["depart"], "hint": rec[wid].get("hint", ""), "dur": dur(wid)}
+        sl = slides(wid, c["dur"])
+        if sl: c["slides"] = sl
         st["chapters"].insert([x["id"] for x in st["chapters"]].index(prev) + 1, c); byid[wid] = (st, c)
     assert [c["id"] for st in stops for c in st["chapters"]] == order, "order does not match stops + hints"
     for cid, (st, c) in byid.items():
@@ -119,7 +147,7 @@ def build_tour(tid, lang):
     card = {"id": tid, "lang": lang, "title": t["title"], "theme": t.get("theme", ""), "start": t.get("start", ""), "end": t.get("end", ""),
             "min": int(round(total / 60)), "km": data["km"], "stops": len(stops), "lat": guided[0][0], "lng": guided[0][1]}
     deploy = tour.get("deployAudio", {}).get(lang, "berlin-walk-audio/%s/%s" % (tid, lang))
-    return data, files, card, deploy
+    return data, files, card, deploy, pics
 
 
 def copy_if_changed(src, dst):
@@ -135,7 +163,10 @@ def main():
     for tid in ids:
         tour = load(TOURS_DIR, tid, "tour.json")
         for lang in tour["langs"]:
-            data, files, card, deploy = build_tour(tid, lang)
+            data, files, card, deploy, pics = build_tour(tid, lang)
+            if pics:
+                os.makedirs(os.path.join(OUT, "berlin-walk-img", tid), exist_ok=True)
+                for name, src in pics.items(): copy_if_changed(src, os.path.join(OUT, "berlin-walk-img", tid, name))
             os.makedirs(os.path.join(OUT, deploy), exist_ok=True)
             audio = {}
             for rid, src in files.items():

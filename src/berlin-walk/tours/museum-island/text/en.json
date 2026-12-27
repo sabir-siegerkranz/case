@@ -10,13 +10,48 @@
   "credit": ""
  },
  "stops": {
-  "1": {"title": "Lustgarten", "sub": "A lawn with five careers", "short": "Lustgarten", "walk": ""},
-  "2": {"title": "Altes Museum", "sub": "The first public museum in Prussia", "short": "Altes Museum", "walk": ""},
-  "3": {"title": "Kolonnadenhof", "sub": "The courtyard and the Alte Nationalgalerie", "short": "Kolonnadenhof", "walk": ""},
-  "4": {"title": "Neues Museum", "sub": "Sixty years a ruin", "short": "Neues Museum", "walk": ""},
-  "5": {"title": "James-Simon-Galerie", "sub": "The front door, and the man it is named after", "short": "James-Simon-Galerie", "walk": ""},
-  "6": {"title": "Pergamonmuseum", "sub": "Seen across the canal", "short": "Pergamonmuseum", "walk": ""},
-  "7": {"title": "Bode-Museum", "sub": "The tip of the island", "short": "Bode-Museum", "walk": ""}
+  "1": {
+   "title": "Lustgarten",
+   "sub": "A lawn with five careers",
+   "short": "Lustgarten",
+   "walk": ""
+  },
+  "2": {
+   "title": "Altes Museum",
+   "sub": "The first public museum in Prussia",
+   "short": "Altes Museum",
+   "walk": ""
+  },
+  "3": {
+   "title": "Kolonnadenhof",
+   "sub": "The courtyard and the Alte Nationalgalerie",
+   "short": "Kolonnadenhof",
+   "walk": ""
+  },
+  "4": {
+   "title": "Neues Museum",
+   "sub": "Sixty years a ruin",
+   "short": "Neues Museum",
+   "walk": ""
+  },
+  "5": {
+   "title": "James-Simon-Galerie",
+   "sub": "The front door, and the man it is named after",
+   "short": "James-Simon-Galerie",
+   "walk": ""
+  },
+  "6": {
+   "title": "Pergamonmuseum",
+   "sub": "Seen across the canal",
+   "short": "Pergamonmuseum",
+   "walk": ""
+  },
+  "7": {
+   "title": "Bode-Museum",
+   "sub": "The tip of the island",
+   "short": "Bode-Museum",
+   "walk": ""
+  }
  },
  "rec": {
   "intro": {
@@ -25,7 +60,48 @@
   },
   "lust": {
    "title": "Lustgarten: a lawn with a past",
-   "text": "Stand by the fountain and face the long row of columns. That is the Altes Museum, and we will get to it in a minute. The cathedral with the big dome is on your right. Behind you, across the road, is the rebuilt royal palace.\nYou are standing in the Lustgarten, the Pleasure Garden, and this patch of grass has had more careers than most people.\nIn fifteen seventy-three it started out as the palace’s kitchen garden: fruit, herbs, and a little later potatoes, back when a potato was an exotic novelty. Then it got an upgrade into a proper show-off garden, with fountains, statues and an orangery.\nThen came the king they called the Soldier King. In seventeen thirteen he looked at all those flowers, saw wasted space, and had the whole thing covered in sand so his troops could drill on it. Grass was not allowed back until seventeen ninety.\nWhen the museum went up, the garden was redesigned to go with it, with lawns and a tall fountain.\nThe twentieth century was rougher. In the nineteen twenties, political rallies filled this square. The Nazis paved it over completely, so that they could march here.\nIn nineteen forty-two a resistance group of young Jewish Berliners, led by Herbert Baum, set fire to a Nazi propaganda exhibition on this spot. Many of them were executed for it. A memorial stone to the group stands at the corner of the garden, toward the cathedral.\nAfter the war, East Germany used the square for its own parades. The lawn you see today is a redesign from after reunification.\nSo: vegetable patch, royal showpiece, drill ground, parade square, and now a place to lie in the sun. Honestly, the best version yet."
+   "text": "Stand by the fountain and face the long row of columns. That is the Altes Museum, and we will get to it in a minute. The cathedral with the big dome is on your right. Behind you, across the road, is the rebuilt royal palace.\nYou are standing in the Lustgarten, the Pleasure Garden, and this patch of grass has had more careers than most people.\nIn fifteen seventy-three it started out as the palace’s kitchen garden: fruit, herbs, and a little later potatoes, back when a potato was an exotic novelty. Then it got an upgrade into a proper show-off garden, with fountains, statues and an orangery.\nThen came King Friedrich Wilhelm the First, the one they called the Soldier King. In seventeen thirteen he looked at all those flowers, saw wasted space, and had the whole thing covered in sand so his troops could drill on it. Grass was not allowed back until seventeen ninety.\nWhen the museum went up, the garden was redesigned to go with it, with lawns and a tall fountain.\nThe twentieth century was rougher. In the nineteen twenties, political rallies filled this square. The Nazis paved it over completely, so that they could march here.\nIn nineteen forty-two a resistance group of young Jewish Berliners, led by Herbert Baum, set fire to a Nazi propaganda exhibition on this spot. Many of them were executed for it. A memorial stone to the group stands at the corner of the garden, toward the cathedral.\nAfter the war, East Germany used the square for its own parades. The lawn you see today is a redesign from after reunification.\nSo: vegetable patch, royal showpiece, drill ground, parade square, and now a place to lie in the sun. Honestly, the best version yet.",
+   "slides": [
+    {
+     "at": "In fifteen seventy-three it started out",
+     "img": "lust-1652-memhardt.jpg",
+     "caption": "The elector’s garden on a plan of 1652"
+    },
+    {
+     "at": "Then it got an upgrade",
+     "img": "lust-1696-blesendorf.jpg",
+     "caption": "The pleasure garden with its statues and fountains, 1696"
+    },
+    {
+     "at": "Then came King Friedrich Wilhelm the First",
+     "img": "lust-1780-rosenberg-parade.jpg",
+     "caption": "The parade ground, 1780: sand instead of flowers"
+    },
+    {
+     "at": "When the museum went up",
+     "img": "lust-1832-hintze-museum.jpg",
+     "caption": "The new museum and the fountain, painted in 1832"
+    },
+    {
+     "at": "The twentieth century was rougher",
+     "img": "lust-1930-spd-rally.jpg",
+     "caption": "October 1930: a rally against the Nazis. The banner warns that a Nazi victory means civil war"
+    },
+    {
+     "at": "The Nazis paved it over completely",
+     "img": "lust-1936-ns-rally.jpg",
+     "caption": "1 May 1936: the paved square at a Nazi mass rally"
+    },
+    {
+     "at": "In nineteen forty-two a resistance group",
+     "img": null
+    },
+    {
+     "at": "After the war, East Germany used the square",
+     "img": "lust-1951-marx-engels-platz.jpg",
+     "caption": "1951: a youth rally on what was then Marx-Engels-Platz"
+    }
+   ]
   },
   "a1": {
    "title": "To the Altes Museum",
@@ -35,11 +111,43 @@
   "bowl": {
    "title": "The granite bowl",
    "hint": "Carry on to the foot of the steps.",
-   "text": "See the huge stone bowl in front of the steps? It was carved from one single block of granite, a boulder the Ice Age left behind in the hills east of Berlin. It weighs around seventy tonnes and it is almost seven metres across. In eighteen twenty-eight it arrived here by barge.\nIt was meant to stand inside the museum, under the dome. The story goes that the king kept asking for a bigger one, until it was too big for the room. So the architect did the only sensible thing and left it outside.\nBerliners promptly named it the soup bowl.\nThe Nazis hauled it away, because it was in the way of their parades. It only came back to this spot in nineteen eighty-one. Now walk on to the foot of the steps."
+   "text": "See the huge stone bowl in front of the steps? It was carved from one single block of granite, a boulder the Ice Age left behind in the hills east of Berlin. It weighs around seventy tonnes and it is almost seven metres across. In eighteen twenty-eight it arrived here by barge.\nIt was meant to stand inside the museum, under the dome. The story goes that the king kept asking for a bigger one, until it was too big for the room. So the architect did the only sensible thing and left it outside.\nBerliners promptly named it the soup bowl.\nThe Nazis hauled it away, because it was in the way of their parades. It only came back to this spot in nineteen eighty-one. Now walk on to the foot of the steps.",
+   "slides": [
+    {
+     "at": "It was meant to stand inside the museum",
+     "img": "lust-1831-hummel-granitschale.jpg",
+     "caption": "The freshly polished bowl, painted by Johann Erdmann Hummel in 1831"
+    },
+    {
+     "at": "The Nazis hauled it away",
+     "img": null
+    }
+   ]
   },
   "altes": {
    "title": "Altes Museum: art for everyone",
-   "text": "You are at the Altes Museum, which simply means the Old Museum. When it opened, on the third of August eighteen thirty, it was just called the Museum, because there was no other.\nAnd that was the radical part. Until then, the king’s art hung in the king’s palaces, for the king’s guests. This was the first public museum in Prussia: the royal collection, shown to ordinary people.\nThe architect was Karl Friedrich Schinkel, and he made the building say that out loud. Look at the columns. Eighteen of them, in one long row. A front like that used to be reserved for the buildings of rulers. Schinkel gave it to a house that anyone could walk into. And he set it directly opposite the royal palace, across the garden, like an equal.\nNow look at the inscription above the columns. It is Latin, and it says: Friedrich Wilhelm the Third dedicated this museum to the study of all antiquities and the free arts, eighteen twenty-eight. Yes, eighteen twenty-eight. The doors opened two years later. Even Prussia ran late.\nBehind the columns, in the middle of the building, there is a round hall modelled on the Pantheon in Rome. From out here you cannot see its dome at all. It is hidden inside that plain box on the roof.\nThe war left the building badly damaged. It was rebuilt, and reopened in nineteen sixty-six."
+   "text": "You are at the Altes Museum, which simply means the Old Museum. When it opened, on the third of August eighteen thirty, it was just called the Museum, because there was no other.\nAnd that was the radical part. Until then, the king’s art hung in the king’s palaces, for the king’s guests. This was the first public museum in Prussia: the royal collection, shown to ordinary people.\nThe architect was Karl Friedrich Schinkel, and he made the building say that out loud. Look at the columns. Eighteen of them, in one long row. A front like that used to be reserved for the buildings of rulers. Schinkel gave it to a house that anyone could walk into. And he set it directly opposite the royal palace, across the garden, like an equal.\nNow look at the inscription above the columns. It is Latin, and it says: Friedrich Wilhelm the Third dedicated this museum to the study of all antiquities and the free arts, eighteen twenty-eight. Yes, eighteen twenty-eight. The doors opened two years later. Even Prussia ran late.\nBehind the columns, in the middle of the building, there is a round hall modelled on the Pantheon in Rome. From out here you cannot see its dome at all. It is hidden inside that plain box on the roof.\nThe war left the building badly damaged. It was rebuilt, and reopened in nineteen sixty-six.",
+   "slides": [
+    {
+     "at": "The architect was Karl Friedrich Schinkel",
+     "img": "altes-1825-schinkel.jpg",
+     "caption": "Schinkel’s own drawing of the museum he planned"
+    },
+    {
+     "at": "Now look at the inscription",
+     "img": null
+    },
+    {
+     "at": "Behind the columns, in the middle",
+     "img": "lust-1900-photochrom.jpg",
+     "caption": "The museum and the garden around 1900"
+    },
+    {
+     "at": "The war left the building badly damaged",
+     "img": "altes-1950-ruin.jpg",
+     "caption": "1950: the burnt-out museum"
+    }
+   ]
   },
   "riders": {
    "title": "The two riders on the steps",
@@ -53,7 +161,23 @@
   "dom": {
    "title": "The cathedral",
    "hint": "Straight on, museum wall on your left.",
-   "text": "On your right now: Berlin Cathedral. It looks ancient. It is not. It was finished in nineteen oh five, as the court church of the Hohenzollern, the family of the Prussian kings and German emperors. Under its floor is their crypt, with more than ninety coffins from four centuries.\nIn May nineteen forty-four a bomb set the top of the dome on fire. The burning lantern crashed down through the dome, through the floor of the church, and landed among the coffins.\nThe dome you see is the repaired one. It is lower than the original. The church was not reconsecrated until nineteen ninety-three."
+   "text": "On your right now: Berlin Cathedral. It looks ancient. It is not. It was finished in nineteen oh five, as the court church of the Hohenzollern, the family of the Prussian kings and German emperors. Under its floor is their crypt, with more than ninety coffins from four centuries.\nIn May nineteen forty-four a bomb set the top of the dome on fire. The burning lantern crashed down through the dome, through the floor of the church, and landed among the coffins.\nThe dome you see is the repaired one. It is lower than the original. The church was not reconsecrated until nineteen ninety-three.",
+   "slides": [
+    {
+     "at": "It was finished in nineteen oh five",
+     "img": "dom-1905-zentralblatt.jpg",
+     "caption": "1905, seen from the river: the original, taller dome"
+    },
+    {
+     "at": "In May nineteen forty-four",
+     "img": "dom-1945-pisarek.jpg",
+     "caption": "October 1945: the dome is a bare frame"
+    },
+    {
+     "at": "The dome you see is the repaired one",
+     "img": null
+    }
+   ]
   },
   "lawn": {
    "title": "The missing wing",
@@ -67,7 +191,18 @@
   },
   "kolonn": {
    "title": "The courtyard and the temple",
-   "text": "Welcome to the Kolonnadenhof, the colonnade courtyard. Stand by the fountain and face the building that looks like a Greek temple on a very tall base.\nThis is where the island became an island of museums. In eighteen forty-one, when only the Altes Museum was standing, King Friedrich Wilhelm the Fourth gave an order: the whole island behind the museum was to be turned into, and I quote, a sanctuary for art and science. He was a king who liked to sketch buildings himself, and the rows of columns all around you were his wish too.\nThe temple in front of you is the Alte Nationalgalerie, the Old National Gallery. The king sketched the idea for it. He did not live to see it. It was built between eighteen sixty-seven and eighteen seventy-six, after a Berlin banker left his paintings to the crown and they needed a home.\nRead the big letters on the front: Der deutschen Kunst. To German art. And then a year in Roman numerals: eighteen seventy-one. Fun detail: nothing happened to this building in eighteen seventy-one. That is the year the German Empire was founded. They stamped the empire’s birthday on an art museum that was not even finished yet.\nAnd the man on the horse, halfway up the stairs? That is Friedrich Wilhelm the Fourth himself. The one who had the idea gets the best seat in the house."
+   "text": "Welcome to the Kolonnadenhof, the colonnade courtyard. Stand by the fountain and face the building that looks like a Greek temple on a very tall base.\nThis is where the island became an island of museums. In eighteen forty-one, when only the Altes Museum was standing, King Friedrich Wilhelm the Fourth gave an order: the whole island behind the museum was to be turned into, and I quote, a sanctuary for art and science. He was a king who liked to sketch buildings himself, and the rows of columns all around you were his wish too.\nThe temple in front of you is the Alte Nationalgalerie, the Old National Gallery. The king sketched the idea for it. He did not live to see it. It was built between eighteen sixty-seven and eighteen seventy-six, after a Berlin banker left his paintings to the crown and they needed a home.\nRead the big letters on the front: Der deutschen Kunst. To German art. And then a year in Roman numerals: eighteen seventy-one. Fun detail: nothing happened to this building in eighteen seventy-one. That is the year the German Empire was founded. They stamped the empire’s birthday on an art museum that was not even finished yet.\nAnd the man on the horse, halfway up the stairs? That is Friedrich Wilhelm the Fourth himself. The one who had the idea gets the best seat in the house.",
+   "slides": [
+    {
+     "at": "The temple in front of you is the Alte Nationalgalerie",
+     "img": "ng-1900-photochrom.jpg",
+     "caption": "The gallery above the colonnades around 1900, seen from the river"
+    },
+    {
+     "at": "Read the big letters on the front",
+     "img": null
+    }
+   ]
   },
   "bronzes": {
    "title": "Bronze company",
@@ -80,7 +215,23 @@
   },
   "neues": {
    "title": "Neues Museum: the ruin that stayed",
-   "text": "This is the Neues Museum, the New Museum. New in eighteen fifty-five, that is. It was the second museum on the island, built by Friedrich August Stüler, a pupil of Schinkel.\nIn the war this building was hit very hard. Bombs in nineteen forty-three and nineteen forty-five brought down whole sections of it. The great staircase was destroyed. Rooms burned out.\nAnd then, for a very long time, nothing happened. The other museums were repaired. This one was left as it was. For more than sixty years, parts of the inside stood open to the rain and the snow. East Germany planned more than once to tear it down, and only decided in nineteen eighty-five to save it.\nThe rebuilding finally ran from two thousand three to two thousand nine, under the British architect David Chipperfield. And he made a choice you can see from here. He did not rebuild it to look like eighteen fifty-five. He did not replace it with glass and steel either. He kept every piece that had survived, scars included, and filled the gaps with plain new brick that does not pretend to be old. The new, as he put it, reflects the lost without imitating it.\nSo this is a building that wears its own history on its skin: what was built, what was broken, and what was added.\nInside, in a domed hall, is its most famous resident: the bust of Queen Nefertiti. You will meet the man who paid for her at the next stop."
+   "text": "This is the Neues Museum, the New Museum. New in eighteen fifty-five, that is. It was the second museum on the island, built by Friedrich August Stüler, a pupil of Schinkel.\nIn the war this building was hit very hard. Bombs in nineteen forty-three and nineteen forty-five brought down whole sections of it. The great staircase was destroyed. Rooms burned out.\nAnd then, for a very long time, nothing happened. The other museums were repaired. This one was left as it was. For more than sixty years, parts of the inside stood open to the rain and the snow. East Germany planned more than once to tear it down, and only decided in nineteen eighty-five to save it.\nThe rebuilding finally ran from two thousand three to two thousand nine, under the British architect David Chipperfield. And he made a choice you can see from here. He did not rebuild it to look like eighteen fifty-five. He did not replace it with glass and steel either. He kept every piece that had survived, scars included, and filled the gaps with plain new brick that does not pretend to be old. The new, as he put it, reflects the lost without imitating it.\nSo this is a building that wears its own history on its skin: what was built, what was broken, and what was added.\nInside, in a domed hall, is its most famous resident: the bust of Queen Nefertiti. You will meet the man who paid for her at the next stop.",
+   "slides": [
+    {
+     "at": "And then, for a very long time, nothing happened",
+     "img": "neues-1984-ruin-dome-hall.jpg",
+     "caption": "Summer 1984: trees grow in a roofless hall"
+    },
+    {
+     "at": "East Germany planned more than once",
+     "img": "neues-1990-ruin.jpg",
+     "caption": "August 1990: still a shell behind a site fence"
+    },
+    {
+     "at": "The rebuilding finally ran",
+     "img": null
+    }
+   ]
   },
   "d1": {
    "title": "Along the columns",
@@ -122,7 +273,18 @@
   },
   "pergamon": {
    "title": "Pergamonmuseum: a museum built around buildings",
-   "text": "Stop here and look across the water. Behind the fences and the cranes is the Pergamonmuseum, the youngest of the five. It opened in nineteen thirty, exactly one hundred years after the first museum, and that completed the island.\nThe older museums were built for statues and paintings. This one was built for architecture. Its halls were designed around enormous things brought to Berlin from excavations: the Pergamon Altar, a Roman market gate from the city of Miletus, and the blue Ishtar Gate of Babylon. Whole structures, put back together indoors. The building had to be this big because its exhibits are buildings.\nIt was not a smooth project. A first, smaller Pergamon museum on this spot had to be demolished after a short time, because the ground gave way under it. The second attempt took twenty years, through a world war and hard times, and its architect, Alfred Messel, died before building even began.\nMessel had planned four wings. Only three were built. The fourth, on the water side, is being added now, about a century late.\nIn nineteen forty-five the museum was badly damaged, and the reliefs of the Pergamon Altar were taken to the Soviet Union. They came back at the end of the nineteen fifties.\nWhat you are looking at is a renovation that started in twenty thirteen and comes in two halves. The part with the Ishtar Gate will stay closed for years to come. Patience is a Berlin virtue."
+   "text": "Stop here and look across the water. Behind the fences and the cranes is the Pergamonmuseum, the youngest of the five. It opened in nineteen thirty, exactly one hundred years after the first museum, and that completed the island.\nThe older museums were built for statues and paintings. This one was built for architecture. Its halls were designed around enormous things brought to Berlin from excavations: the Pergamon Altar, a Roman market gate from the city of Miletus, and the blue Ishtar Gate of Babylon. Whole structures, put back together indoors. The building had to be this big because its exhibits are buildings.\nIt was not a smooth project. A first, smaller Pergamon museum on this spot had to be demolished after a short time, because the ground gave way under it. The second attempt took twenty years, through a world war and hard times, and its architect, Alfred Messel, died before building even began.\nMessel had planned four wings. Only three were built. The fourth, on the water side, is being added now, about a century late.\nIn nineteen forty-five the museum was badly damaged, and the reliefs of the Pergamon Altar were taken to the Soviet Union. They came back at the end of the nineteen fifties.\nWhat you are looking at is a renovation that started in twenty thirteen and comes in two halves. The part with the Ishtar Gate will stay closed for years to come. Patience is a Berlin virtue.",
+   "slides": [
+    {
+     "at": "It opened in nineteen thirty",
+     "img": "pergamon-1930-opening.jpg",
+     "caption": "1930: the opening ceremony in front of the Pergamon Altar"
+    },
+    {
+     "at": "It was not a smooth project",
+     "img": null
+    }
+   ]
   },
   "f1": {
    "title": "To the railway",
@@ -141,7 +303,18 @@
   },
   "bode": {
    "title": "Bode-Museum: the castle on the water",
-   "text": "You have reached the tip of the island. Here the canal you followed and the main river come back together, and right on the point, like a castle set on a lake, stands the Bode-Museum.\nThe plot is an awkward triangle, squeezed between two arms of the river and the railway. The architect, Ernst von Ihne, hid that completely. He rounded the front, put a dome on it, and let the walls rise straight out of the water, so the whole thing looks as if it had always been meant to stand exactly here.\nIt opened in nineteen oh four under a different name: the Kaiser-Friedrich-Museum, after an emperor. The emperor’s name did not survive East Germany, which had little use for emperors. In nineteen fifty-six the museum was renamed after the man who had actually created it: Wilhelm von Bode, who ran Berlin’s collections for decades.\nBode’s big idea is still inside. Before him, museums kept paintings in one place and sculpture in another. Here, for the first time, they were shown side by side, as equals, so that you would see a period and not a category.\nEven the bridge you just crossed has a war story. It has two halves. The far half, over the main river, was blown up in nineteen forty-five and replaced by a makeshift steel bridge that lasted for decades. The bridge you see only came back in two thousand six, the same year the museum reopened after a full restoration."
+   "text": "You have reached the tip of the island. Here the canal you followed and the main river come back together, and right on the point, like a castle set on a lake, stands the Bode-Museum.\nThe plot is an awkward triangle, squeezed between two arms of the river and the railway. The architect, Ernst von Ihne, hid that completely. He rounded the front, put a dome on it, and let the walls rise straight out of the water, so the whole thing looks as if it had always been meant to stand exactly here.\nIt opened in nineteen oh four under a different name: the Kaiser-Friedrich-Museum, after an emperor. The emperor’s name did not survive East Germany, which had little use for emperors. In nineteen fifty-six the museum was renamed after the man who had actually created it: Wilhelm von Bode, who ran Berlin’s collections for decades.\nBode’s big idea is still inside. Before him, museums kept paintings in one place and sculpture in another. Here, for the first time, they were shown side by side, as equals, so that you would see a period and not a category.\nEven the bridge you just crossed has a war story. It has two halves. The far half, over the main river, was blown up in nineteen forty-five and replaced by a makeshift steel bridge that lasted for decades. The bridge you see only came back in two thousand six, the same year the museum reopened after a full restoration.",
+   "slides": [
+    {
+     "at": "It opened in nineteen oh four",
+     "img": "bode-1905-rueckwardt.jpg",
+     "caption": "1905: the new museum, then called the Kaiser-Friedrich-Museum"
+    },
+    {
+     "at": "Bode’s big idea is still inside",
+     "img": null
+    }
+   ]
   },
   "coin": {
    "title": "The hundred-kilo coin",

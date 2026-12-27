@@ -26,14 +26,15 @@ def prep(text):
 
 
 def synth(pipe, text):
-    chunks = [np.zeros(int(SR * LEAD), np.float32)]
+    chunks = [np.zeros(int(SR * LEAD), np.float32)]; marks = []
     for para in filter(str.strip, text.split("\n")):
         sents = [s for s in re.split(r"(?<=[.!?])\s+", para.strip()) if s]
         for k, s in enumerate(sents):
+            marks.append([round(sum(len(c) for c in chunks) / SR, 2), s])
             for _, _, audio in pipe(prep(s), voice=VOICE, speed=SPEED, split_pattern=None):
                 chunks.append(np.asarray(audio, dtype=np.float32))
             chunks.append(np.zeros(int(SR * (PARA_GAP if k == len(sents) - 1 else SENT_GAP)), np.float32))
-    return np.concatenate(chunks)
+    return np.concatenate(chunks), marks
 
 
 def main():
@@ -53,7 +54,8 @@ def main():
     from kokoro import KPipeline
     pipe = KPipeline(lang_code=LANG, repo_id="hexgrad/Kokoro-82M")
     for rid, text, key in todo:
-        x = synth(pipe, text)
+        x, marks = synth(pipe, text)
+        json.dump(marks, open(os.path.join(out, rid + ".marks.json"), "w", encoding="utf-8"), ensure_ascii=False)
         wav = os.path.join(tempfile.gettempdir(), "kokoro_%s.wav" % rid); sf.write(wav, x, SR)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "1", "-ar", "32000",
                         "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", os.path.join(out, rid + ".m4a")], check=True)
